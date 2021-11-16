@@ -21,15 +21,6 @@
       <el-form-item prop="regionid" label="区域编号">
         <el-input v-model="dataForm.regionid" placeholder="请输入区域编号" clearable></el-input>
       </el-form-item>
-      <el-form-item prop="population" label="人口（万）">
-        <el-input v-model="dataForm.population" placeholder="请输入人口" clearable></el-input>
-      </el-form-item>
-      <el-form-item prop="acreage" label="面积（km²）">
-        <el-input v-model="dataForm.acreage" placeholder="请输入面积" clearable></el-input>
-      </el-form-item>
-      <el-form-item prop="introduction" label="简介">
-        <el-input v-model="dataForm.introduction" placeholder="请输入简介" clearable></el-input>
-      </el-form-item>
     </el-form>
     <template slot="footer">
       <el-button @click="visible = false" size="small">{{ $t('cancel') }}</el-button>
@@ -56,10 +47,7 @@ export default {
         parentRegionId: null,
         regname: '',
         regionid: '',
-        regionseq: 0,
-        population: '',
-        acreage: '',
-        introduction: '',
+        regionseq: 0
       }
     }
   },
@@ -76,15 +64,6 @@ export default {
           { required: true, message: this.$t('validate.required'), trigger: 'blur' }
         ],
         regionid: [
-          { required: true, message: this.$t('validate.required'), trigger: 'blur' }
-        ],
-        population: [
-          { required: true, message: this.$t('validate.required'), trigger: 'blur' }
-        ],
-        acreage: [
-          { required: true, message: this.$t('validate.required'), trigger: 'blur' }
-        ],
-        introduction: [
           { required: true, message: this.$t('validate.required'), trigger: 'blur' }
         ]
       }

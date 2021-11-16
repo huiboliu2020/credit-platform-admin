@@ -2,12 +2,6 @@
   <el-card shadow="never" class="aui-card--fill">
     <div class="mod-sys__region">
       <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList(true)">
-        <el-form-item label="年份：">
-          <el-date-picker v-model="dataForm.year" value-format="yyyy" type="year" placeholder="请选择年份"/>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="refreshDataList">{{ $t('query') }}</el-button>
-        </el-form-item>
         <el-form-item>
           <el-button v-if="$hasPermission('regions:busregions:save')" type="primary" @click="addOrUpdateHandle()">{{ $t('add') }}</el-button>
         </el-form-item>
@@ -17,19 +11,6 @@
         <el-table-column prop="regname" label="区域名称" header-align="center" min-width="180">
           <template slot-scope="scope">{{ scope.row.regname }}</template>
         </el-table-column>
-        <el-table-column prop="population" label="人口（万）" header-align="center" align="center"></el-table-column>
-        <el-table-column prop="acreage" label="面积（km²）" header-align="center" align="center"></el-table-column>
-        <el-table-column prop="carbonSink" label="碳汇量（t）" header-align="center" align="center">
-          <template slot-scope="scope">
-            <el-button type="text" @click="childHandle(scope.row)" style="margin-top: -10px">{{ scope.row.carbonSink }}</el-button>
-          </template>
-        </el-table-column>
-        <el-table-column prop="carbonDischarge" label="碳排放量（t）" header-align="center" align="center">
-          <template slot-scope="scope">
-            <el-button type="text" @click="childHandle(scope.row)" style="margin-top: -10px">{{ scope.row.carbonDischarge }}</el-button>
-          </template>
-        </el-table-column>
-        <el-table-column prop="introduction" label="简介" header-align="center" width="300px"></el-table-column>
         <el-table-column :label="$t('handle')" fixed="right" header-align="center" align="center" width="150">
           <template slot-scope="scope">
             <el-button v-if="$hasPermission('regions:busregions:update')" type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">{{ $t('update') }}
@@ -62,8 +43,7 @@
         showList: true,
         dataForm: {
           id: '',
-          type: '1',
-          year: String(new Date().getFullYear())
+          type: '1'
         }
       }
     },
