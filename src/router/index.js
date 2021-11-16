@@ -23,9 +23,6 @@ export const pageRoutes = [
   },
   { path: '/start', component: () => import('@/views/pages/start'), name: 'start', meta: { title: '自动登录' } },
   { path: '/login', component: () => import('@/views/pages/login'), name: 'login', meta: { title: '登录' } },
-  { path: '/register', component: () => import('@/views/pages/register'), name: 'register', meta: { title: '注册' } },
-  { path: '/userinfo', component: () => import('@/views/modules/userInfo/userInfo'), name: 'userinfo', meta: { title: '用户信息' } },
-  { path: '/userinfoadd', component: () => import('@/views/modules/userInfo/userInfo-add'), name: 'userinfoadd', meta: { title: '新增碳资源数据' } }
 ]
 
 // 模块路由(基于主入口布局页面)

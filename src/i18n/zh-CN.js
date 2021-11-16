@@ -3,8 +3,8 @@ const t = {}
 t.loading = '加载中...'
 
 t.brand = {}
-t.brand.lg = '农碳资源监测平台'
-t.brand.mini = '农碳监测'
+t.brand.lg = '农村信用大数据平台'
+t.brand.mini = '信用平台'
 
 t.add = '新增'
 t.delete = '删除'
