@@ -171,7 +171,7 @@ p{
 .api-login-color{
   width:100%;
   height:100vh;
-  background:linear-gradient(133deg, #F5FFF6 0%, #EAFFEB 100%);
+  // background:linear-gradient(133deg, #F5FFF6 0%, #EAFFEB 100%);
 }
 
 .api-login-bg::after{
