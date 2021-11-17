@@ -23,6 +23,7 @@ import _ from 'lodash'
 import 'xe-utils'
 import VXETable from 'vxe-table'
 import XEUtils from 'xe-utils'
+import Numeral from 'numeral'
 import 'vxe-table/lib/index.css'
 import {
   isMobile,
@@ -42,6 +43,7 @@ Vue.prototype.$moment = moment // 赋值使用
 
 Vue.use(VXETable)
 Vue.use(XEUtils)
+Vue.use(Numeral)
 Vue.config.productionTip = false
 
 Vue.use(Element, {
@@ -71,8 +73,17 @@ Vue.prototype.$getGender = getGender // 身份证号码获取性别
 Vue.prototype.$toFixed = toFixed // 四舍五入
 Vue.prototype.XEUtils = XEUtils
 Vue.prototype._ = _ //js常用方法，参考lodashjs.com/docs
+Vue.prototype.Numeral = Numeral
 // 保存整站vuex本地储存初始状态
 window.SITE_CONFIG['storeState'] = cloneDeep(store.state)
+
+// el-table表格使用的金额格式化工具(单位：分)
+Vue.prototype.elMoneyFormatter = function (row, column, cellValue) {
+  if (_.isFinite(_.toNumber(cellValue))) {
+    return Numeral(_.divide(cellValue, 100)).format('0,000.00');
+  }
+  return cellValue;
+}
 
 new Vue({
   i18n,

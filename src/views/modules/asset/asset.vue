@@ -1,0 +1,58 @@
+<template>
+  <el-card shadow="never" class="aui-card--fill">
+    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+      <el-form-item style="width: 240px">
+        <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
+      </el-form-item>
+      <el-form-item>
+        <el-input v-model="dataForm.assetCode" placeholder="资产编号" clearable/>
+      </el-form-item>
+      <el-form-item>
+        <el-button @click="getDataList()">{{ $t('query') }}</el-button>
+      </el-form-item>
+    </el-form>
+    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
+      <el-table-column prop="village_name" label="所属区划" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_code" label="资产编号" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_name" label="资产名称" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_class_desc" label="资产种类" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_category_desc" label="资产类别" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="buy_time" label="购置时间" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="life_cycle_months" label="预计使用" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_init_value_amt" label="资产原值" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_net_value_amt" label="净值" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="init_import_desc" label="初始资产" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="active_desc" label="资产状态" header-align="center" align="center"></el-table-column>
+    </el-table>
+    <el-pagination
+            :current-page="page"
+            :page-sizes="[10, 20, 50, 100]"
+            :page-size="limit"
+            :total="total"
+            layout="total, sizes, prev, pager, next, jumper"
+            @size-change="pageSizeChangeHandle"
+            @current-change="pageCurrentChangeHandle">
+    </el-pagination>
+  </el-card>
+</template>
+
+<script>
+  import mixinViewModule from '@/mixins/view-module'
+
+  export default {
+    mixins: [mixinViewModule],
+    data () {
+      return {
+        mixinViewModuleOptions: {
+          getDataListURL: 'business/assetPage',
+          getDataListIsPage: true,
+        },
+        dataForm: {
+          id: '',
+          regionId: null,
+          assetCode: '' // 资产编号
+        }
+      }
+    }
+  }
+</script>
