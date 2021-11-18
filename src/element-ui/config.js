@@ -7,9 +7,9 @@
  *  false：未构建，执行命令后会自动构建
  */
 module.exports = [
-  {  name: 'default',   color: '#209F44', desc: '默认色', hasBuild: false },
+  {  name: 'default',   color: '#3A7BE1', desc: '默认色', hasBuild: false },
   {  name: 'cyan',      color: '#0BB2D4', desc: '青色',   hasBuild: false },
-  {  name: 'blue',      color: '#3E8EF7', desc: '蓝色',   hasBuild: false },
+  {  name: 'blue',      color: '#3A7BE1', desc: '蓝色',   hasBuild: false },
   {  name: 'green',     color: '#209F44', desc: '绿色',   hasBuild: false },
   {  name: 'turquoise', color: '#17B3A3', desc: '蓝绿色', hasBuild: false },
   {  name: 'indigo',    color: '#667AFA', desc: '靛青色', hasBuild: false },

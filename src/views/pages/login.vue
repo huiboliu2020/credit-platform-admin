@@ -1,29 +1,44 @@
 <template>
 <!-- aui-page__login -->
   <div class="api-login-color">
-    <div class="aui-wrapper api-login-bg">
+    <div class="api-login-bg">
+      <img class="logo-icons" src="../../assets/img/logo.png"/>
       <div class="aui-content__wrapper">
         <main class="aui-content">
-          <p class="login-title">{{ $t('brand.lg') }}</p>
           <div class="login-body-main">
+            <div class="login-body-left">
+              <div class="linear-t"></div>
+              <div class="linear-t"></div>
+              <div class="left-list">
+                <div v-for="(item,index) in desData" :key="index" class="left-item">
+                  <div class="left-item-l">
+                     <img  :src="item.img" />
+                  </div>
+                  <div class="left-item-r">
+                    <p>{{item.title}}</p>
+                    <p>{{item.des}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="login-body">
-              <p class="login-min-title">用户登录</p>
+              <p class="login-min-title">{{ $t('brand.lg') }}</p>
               <el-form :model="dataForm" :rules="dataRule" ref="dataForm" @keyup.enter.native="dataFormSubmitHandle()" status-icon>
                 <el-form-item prop="username">
                   <div class="bg-linear-gradient">
-                    <el-input v-model="dataForm.username" :placeholder="$t('login.username')">
-                      <span slot="prefix" class="el-input__icon">
+                    <el-input v-model="dataForm.username" :placeholder="'请输入'+ $t('login.username')">
+                      <!-- <span slot="prefix" class="el-input__icon">
                         <img src="../../assets/img/username.png" style="width: 20px;height: 20px"/>
-                      </span>
+                      </span> -->
                     </el-input>
                   </div>
                 </el-form-item>
                 <el-form-item prop="password">
                   <div class="bg-linear-gradient">
-                    <el-input v-model="dataForm.password" type="password" :placeholder="$t('login.password')">
-                      <span slot="prefix" class="el-input__icon">
+                    <el-input v-model="dataForm.password" type="password" :placeholder="'请输入'+ $t('login.password')">
+                      <!-- <span slot="prefix" class="el-input__icon">
                         <img src="../../assets/img/password.png" style="width: 20px;height: 20px"/>
-                      </span>
+                      </span> -->
                     </el-input>
                   </div>
                 </el-form-item>
@@ -44,10 +59,7 @@
                 </el-form-item>
 
               </el-form>
-              <div class="zhmm">
-                <span>找回密码</span>
-                <router-link :to="'/register'" tag="span">注册账号</router-link>
-              </div>
+              <div class="text-gx">感谢您的来访，若有使用需求，请将您的联系方式和需求发送到<span>shangwuhezuo@pingpukj.com</span>，将有专人联系您</div>
             </div>
           </div>
         </main>
@@ -64,6 +76,28 @@ import { getUUID } from '@/utils'
 export default {
   data () {
     return {
+      desData:[
+        {
+          title:'大数据查询',
+          des:'农业农村基础信息查询，涉农市场分析决策数据库分析决策数据库支撑',
+          img:require('../../assets/img/logo_icons_01.png')
+        },
+        {
+          title:'风险预警',
+          des:'对农村市场潜在风险及时预警，提供预警咨询服务',
+          img:require('../../assets/img/logo_icons_02.png')
+        },
+        {
+          title:'决策咨询',
+          des:'为监管者和领导者提供农村决策咨询服务',
+          img:require('../../assets/img/logo_icons_03.png')
+        },
+        {
+          title:'行业研究',
+          des:'行业研究成果应用定期发布农村监测预警服务',
+          img:require('../../assets/img/logo_icons_04.png')
+        }
+      ],
       i18nMessages: messages,
       captchaPath: '',
       dataForm: {
@@ -130,18 +164,23 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+p{
+  margin:0;
+  padding:0;
+}
 .api-login-color{
   width:100%;
   height:100vh;
-  background:linear-gradient(133deg, #F5FFF6 0%, #EAFFEB 100%);
+  // background:linear-gradient(133deg, #F5FFF6 0%, #EAFFEB 100%);
 }
+
 .api-login-bg::after{
   // background:linear-gradient(133deg, #F5FFF6 0%, #EAFFEB 100%);;
   background-size: 100% 100%;
 }
 .api-login-bg{
-  background:url('~@/assets/img/bg-bottom.png') 0 100% no-repeat;
-  background-size: contain;
+  background:url('~@/assets/img/login_bg.jpg') 100% 100% no-repeat;
+  background-size: 100% 100%;
   position: absolute;
   // top:0;
   left:0;
@@ -150,7 +189,11 @@ export default {
   z-index:0;
   min-height: 100vh;
 }
-
+.logo-icons{
+  position:absolute;
+  top:28px;
+  left:78px;
+}
 .login-title{
   font-size: 40px;
   font-family: SourceHanSansCN-Bold, SourceHanSansCN;
@@ -161,23 +204,24 @@ export default {
 
 }
 .login-min-title{
-  font-size: 24px;
-  font-family: SourceHanSansCN-Medium, SourceHanSansCN;
-  font-weight: 500;
-  color: #111111;
-  line-height: 36px;
   letter-spacing: 1px;
   margin:30px 0;
+  font-size: 25px;
+  font-family: PingFang SC;
+  font-weight: bold;
+  color: #333333;
 
 }
 .aui-content{
+  position: absolute;
+  top:50%;
+  left:50%;
+  transform: translate(-50%,-50%);
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-    min-height: 100%;
-    padding: 0px 20px 50px;
-    text-align: center;
+  min-height: 100%;
+  text-align: center;
 }
 .aui-content__wrapper{
   background-color:transparent;
@@ -188,16 +232,41 @@ export default {
 .login-body-main{
   position:relative;
   display: flex;
-  border-radius: 10px;
-  background: #fff;
+  background: #1B305D;
   overflow: hidden;
   box-shadow: 0px 0px 10px 0px rgba(59, 146, 73, 0.29);
+  flex-direction: row;
+  .login-body-left {
+    width:570px;
+    // height:500px;
+    position: relative;
+    .linear-t{
+      position: absolute;
+      left:0;
+      width: 100%;
+      height: 5px;
+    }
+    .linear-t:nth-child(1){
+      top: 0;
+      background-image: linear-gradient(to right,#2CABFF, #1C5692);
+    }
+    .linear-t:nth-child(2){
+      bottom: 0;
+      background-image: linear-gradient(to right, #1C5692, #2CABFF);
+    }
+  }
   .el-form-item{
-    margin-bottom: 40px;
+    margin-bottom: 25px;
+  }
+  .el-form-item:nth-child(3){
+    margin-bottom:53px;
+  }
+  .el-form-item:last-child{
+    margin-bottom:20px;
   }
   .w-percent-btn{
     letter-spacing: 20px;
-    background-color: #209F44;
+    background-color: #4568AF;
     font-size: 18px;
     color:#fff;
     width:360px;
@@ -209,9 +278,9 @@ export default {
       height: 48px;
       line-height: 48px;
       border:0 none;
-      border-bottom:1px solid #DDDDDD;
+      border:1px solid #D5DBE2;
       border-radius:0;
-      font-size:18px;
+      font-size:16px;
   }
   /deep/ .el-input__prefix{
         left: 15px;
@@ -220,20 +289,75 @@ export default {
       padding-left: 45px;
   }
   .login-body{
-    padding:0 90px 40px;
+    padding:0 60px 40px;
+    background:#F2F9FF url('~@/assets/img/login-r-bg.png') 0 0 no-repeat;
+    background-size:contain;
   }
-  .zhmm{
-    position:absolute;
-    bottom:40px;
-    right:90px;
-    color:#666666;
-    width:360px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    cursor: pointer;
+  .text-gx{
+    font-size: 14px;
+    font-family: PingFang SC;
+    font-weight: 400;
+    color: #8F9497;
+    line-height: 24px;
+    text-align: left;
+    width:390px;
+    span{
+      font-weight: bold;
+    }
+  }
+}
+.left-list{
+  margin:30px 0;
+}
+.left-item{
+  display: flex;
+  flex-direction: row;
+  // justify-content: space-between;
+  background: rgba(46, 78, 133, 0.95);
+  margin: 0 50px 18px;
+  padding: 12px 30px;
+}
+.left-item:last-child{
+  margin-bottom: 0;
+}
+@keyframes iconMove {
+  0% {top:-1px}
+  50% {top:1px}
+  100% {top:-1px}
+}
+.left-item-l{
+  display: block;
+  height: 75px;
+  position: relative;
+  padding-left:120px;
+  img{
+    position: absolute;
+    top:-1px;
+    left:0;
+    animation: iconMove 1s ease-out infinite;
+    // transition: 1s all;
+  }
+}
+.left-item-r{
+  display: flex;
+  flex-direction: column;
 
-  }
+}
+.left-item-r p:nth-child(1){
+  font-size: 16px;
+  font-family: PingFang SC;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 24px;
+  text-align: left;
+}
+.left-item-r p:nth-child(2){
+  font-size: 14px;
+  font-family: PingFang SC;
+  font-weight: 400;
+  color: #BFC3CF;
+  line-height: 22px;
+  text-align: left;
 }
 
 </style>

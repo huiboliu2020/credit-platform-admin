@@ -38,11 +38,11 @@ export default {
 </script>
 <style scoped>
 .el-menu-item{
-  border-color: rgba(32, 159, 68, .1);
+  border-color: rgba(55, 140, 255, 0.08);
 }
 .el-menu-item.is-active {
-  border-right:5px solid #209F44;
-  background-color:#E9F3EB;
+  border-right:5px solid #3A7BE1;
+  background-color:rgba(55, 140, 255, 0.08);
   color:#111111;
 }
 </style>
