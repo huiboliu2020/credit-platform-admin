@@ -15,8 +15,14 @@ const http = axios.create({
  * 请求拦截
  */
 http.interceptors.request.use(config => {
+  console.log('pppppppp',config)
+  if(config.headers.token1){
+    config.headers['token'] = config.headers.token1
+  }else {
+    config.headers['token'] = Cookies.get('token') || ''
+  }
   config.headers['Accept-Language'] = Cookies.get('language') || 'zh-CN'
-  config.headers['token'] = Cookies.get('token') || ''
+  
   // 默认参数
   var defaults = {}
   // 防止缓存，GET请求默认带_t参数
