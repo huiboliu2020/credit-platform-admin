@@ -5,7 +5,7 @@
         <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
       </el-form-item>
       <el-form-item>
-        <el-date-picker v-model="dataForm.statMonths" value-format="yyyy-MM" type="month" placeholder="请选择日期"/>
+        <el-date-picker v-model="dataForm.statMonths" value-format="yyyyMM" type="month" placeholder="请选择日期"/>
       </el-form-item>
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
@@ -41,9 +41,9 @@
                          :formatter="elMoneyFormatter"/>
       </el-table-column>
       <el-table-column label="固定资产合计" header-align="center">
-        <el-table-column prop="years_init_fixed_asset_amt" label="年初数" header-align="center" align="center" width="130px"
+        <el-table-column prop="years_init_total_fixed_asset_amt" label="年初数" header-align="center" align="center" width="130px"
                          :formatter="elMoneyFormatter"/>
-        <el-table-column prop="years_end_fixed_asset_amt" label="年末数" header-align="center" align="center" width="130px"
+        <el-table-column prop="years_end_total_fixed_asset_amt" label="年末数" header-align="center" align="center" width="130px"
                          :formatter="elMoneyFormatter"/>
       </el-table-column>
       <el-table-column label="无形资产" header-align="center">
@@ -106,7 +106,7 @@
         },
         dataForm: {
           regionId: localStorage.userRegionId, // 地区
-          statMonths: date.getFullYear() + '-' + date.getMonth(), // 统计账期，默认前一月
+          statMonths: date.getFullYear() + '' + date.getMonth(), // 统计账期，默认前一月
         }
       }
     }

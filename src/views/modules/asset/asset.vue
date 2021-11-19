@@ -13,7 +13,7 @@
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
       <el-table-column prop="village_name" label="所属区划" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="asset_code" label="资产编号" header-align="center" align="center" width="170px"/>
+      <el-table-column prop="asset_village_seq_code" label="资产编号" header-align="center" align="center" width="120px"/>
       <el-table-column prop="asset_name" label="资产名称" header-align="center" align="center"></el-table-column>
       <el-table-column prop="asset_class_desc" label="资产种类" header-align="center" align="center"></el-table-column>
       <el-table-column prop="asset_category_desc" label="资产类别" header-align="center" align="center" width="140px"/>

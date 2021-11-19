@@ -5,7 +5,7 @@
         <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
       </el-form-item>
       <el-form-item>
-        <el-date-picker v-model="dataForm.createDate" value-format="yyyy-MM" type="month" placeholder="添加年月" clearable/>
+        <el-date-picker v-model="dataForm.createMonths" value-format="yyyyMM" type="month" placeholder="添加年月" clearable/>
       </el-form-item>
       <el-form-item>
         <ren-select placeholder="资源种类" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
@@ -54,7 +54,7 @@
           regionId: localStorage.userRegionId,
           resourceClass: '', // 资源种类
           resourceName: '', // 资源名称
-          createDate: '', // 添加年月
+          createMonths: '', // 添加年月
         }
       }
     },

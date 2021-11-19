@@ -18,12 +18,12 @@
       </el-form-item>
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
-      <el-table-column prop="village_name" label="地区" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="village_name" label="地区" header-align="center" align="center" width="170px" show-overflow-tooltip/>
       <el-table-column prop="address" label="地址" header-align="center" align="center" width="170px" show-overflow-tooltip/>
       <el-table-column prop="type_desc" label="农户类型" header-align="center" align="center"></el-table-column>
       <el-table-column prop="fname" label="农户姓名" header-align="center" align="center"></el-table-column>
       <el-table-column prop="relationship_desc" label="与户主关系" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="phone" label="联系方式" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="phone" label="联系方式" header-align="center" align="center" width="110px"/>
       <el-table-column prop="sex_desc" label="性别" header-align="center" align="center" width="60px"/>
       <el-table-column prop="idnumber" label="身份证号" header-align="center" align="center" width="180px"/>
       <el-table-column prop="nation" label="民族" header-align="center" align="center"></el-table-column>
