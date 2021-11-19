@@ -146,17 +146,14 @@ export default {
           }
           Cookies.set('token', res.data.token)
           localStorage.setItem('token', res.data.token)
+          localStorage.setItem('userToken', res.data.userToken)
           localStorage.setItem('userRegionId', res.data.regionId)
           localStorage.setItem('userRegionName', res.data.regionName)
           localStorage.setItem('realName', res.data.realName)
           localStorage.setItem('username', res.data.username)
           this.$store.state.user.id = res.data.id
           this.$store.state.user.username = res.data.username
-          if(res.data.userType == 2) {
-            this.$router.replace({ name: 'userinfo' })
-          } else {
-            this.$router.replace({ name: 'home' })
-          }
+          this.$router.replace({ name: 'home' })
         }).catch(() => {})
       })
     }, 1000, { leading: true, trailing: false })
