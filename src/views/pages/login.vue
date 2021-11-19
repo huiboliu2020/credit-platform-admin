@@ -151,7 +151,7 @@ export default {
           localStorage.setItem('userRegionName', res.data.regionName)
           localStorage.setItem('realName', res.data.realName)
           localStorage.setItem('username', res.data.username)
-          this.$store.state.user.id = res.data.id
+          this.$store.state.user.id = res.data.userId
           this.$store.state.user.username = res.data.username
           this.$router.replace({ name: 'home' })
         }).catch(() => {})
