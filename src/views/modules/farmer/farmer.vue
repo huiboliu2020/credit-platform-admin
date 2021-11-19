@@ -19,13 +19,13 @@
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
       <el-table-column prop="village_name" label="地区" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="address" label="地址" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="address" label="地址" header-align="center" align="center" width="170px" show-overflow-tooltip/>
       <el-table-column prop="type_desc" label="农户类型" header-align="center" align="center"></el-table-column>
       <el-table-column prop="fname" label="农户姓名" header-align="center" align="center"></el-table-column>
       <el-table-column prop="relationship_desc" label="与户主关系" header-align="center" align="center"></el-table-column>
       <el-table-column prop="phone" label="联系方式" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="sex_desc" label="性别" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idnumber" label="身份证号" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="sex_desc" label="性别" header-align="center" align="center" width="60px"/>
+      <el-table-column prop="idnumber" label="身份证号" header-align="center" align="center" width="180px"/>
       <el-table-column prop="nation" label="民族" header-align="center" align="center"></el-table-column>
       <el-table-column prop="contracted_land_area2" label="承包地确权面积（亩）" header-align="center" align="center"></el-table-column>
       <el-table-column prop="homestead_area1" label="宅基地使用面积（㎡）" header-align="center" align="center"></el-table-column>
@@ -37,7 +37,7 @@
             :total="total"
             layout="total, sizes, prev, pager, next, jumper"
             @size-change="pageSizeChangeHandle"
-            @current-change="pageCurrentChangeHandle">
+            @current-change="pageCurrentChange">
     </el-pagination>
   </el-card>
 </template>
@@ -54,12 +54,16 @@
           getDataListIsPage: true,
         },
         dataForm: {
-          id: '',
-          regionId: null, // 地区
+          regionId: localStorage.userRegionId, // 地区
           fname: '', // 姓名
           idnumber: '', // 身份证号
           phone: '', // 联系方式
         }
+      }
+    },
+    methods: {
+      pageCurrentChange (page) {
+        this.pageCurrentChangeHandle(page, 10000)
       }
     }
   }

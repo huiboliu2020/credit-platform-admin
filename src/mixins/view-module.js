@@ -89,7 +89,10 @@ export default {
       this.query()
     },
     // 分页, 当前页
-    pageCurrentChangeHandle (val) {
+    pageCurrentChangeHandle (val, maxSize = 999999999) {
+      if(val * this.limit > maxSize) {
+        return this.$message.error("查询页数过大，请精确查询条件后重新查询")
+      }
       this.page = val
       this.query()
     },

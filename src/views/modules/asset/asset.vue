@@ -13,14 +13,16 @@
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
       <el-table-column prop="village_name" label="所属区划" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="asset_code" label="资产编号" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_code" label="资产编号" header-align="center" align="center" width="170px"/>
       <el-table-column prop="asset_name" label="资产名称" header-align="center" align="center"></el-table-column>
       <el-table-column prop="asset_class_desc" label="资产种类" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="asset_category_desc" label="资产类别" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="buy_time" label="购置时间" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_category_desc" label="资产类别" header-align="center" align="center" width="140px"/>
+      <el-table-column prop="buy_time" label="购置时间" header-align="center" align="center">
+        <template slot-scope="scope">{{scope.row.buy_time.substr(0, 10)}}</template>
+      </el-table-column>
       <el-table-column prop="life_cycle_months" label="预计使用" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="asset_init_value_amt" label="资产原值" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="asset_net_value_amt" label="净值" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="asset_init_value_amt" label="资产原值" header-align="center" align="center" :formatter="elMoneyFormatter"/>
+      <el-table-column prop="asset_net_value_amt" label="净值" header-align="center" align="center" :formatter="elMoneyFormatter"/>
       <el-table-column prop="init_import_desc" label="初始资产" header-align="center" align="center"></el-table-column>
       <el-table-column prop="active_desc" label="资产状态" header-align="center" align="center"></el-table-column>
     </el-table>
@@ -31,7 +33,7 @@
             :total="total"
             layout="total, sizes, prev, pager, next, jumper"
             @size-change="pageSizeChangeHandle"
-            @current-change="pageCurrentChangeHandle">
+            @current-change="pageCurrentChange">
     </el-pagination>
   </el-card>
 </template>
@@ -48,10 +50,14 @@
           getDataListIsPage: true,
         },
         dataForm: {
-          id: '',
-          regionId: null,
+          regionId: localStorage.userRegionId, // 地区
           assetCode: '' // 资产编号
         }
+      }
+    },
+    methods: {
+      pageCurrentChange (page) {
+        this.pageCurrentChangeHandle(page, 10000)
       }
     }
   }
