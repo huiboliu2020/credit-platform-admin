@@ -2,8 +2,8 @@
  <div class="centerBox">
     <div class="imgBox"> 
     <el-image class="img imgc" :src="require('@/assets/img/villageCollective/center.png')" fit="cover"></el-image>
-    <el-image class="img imgline" :src="require('@/assets/img/villageCollective/line.png')" fit="cover"></el-image>
     <el-image class="img imgline" v-if="line==1"  :src="require('@/assets/img/villageCollective/line1.png')" fit="cover"></el-image>
+    <el-image class="img imgline" v-else :src="require('@/assets/img/villageCollective/line.png')" fit="cover"></el-image>
     </div>
     <ul class="list">
     <li class="item" v-for="(item,index) in data" :key="index">
@@ -34,7 +34,7 @@
         } ,
         line:{
             type: Number,
-            default:0
+            default:""
         }
     },
     watch: {

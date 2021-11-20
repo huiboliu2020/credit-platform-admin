@@ -34,7 +34,8 @@ export const moduleRoutes = {
   meta: { title: '主入口布局' },
   children: [
     { path: '/home', component: () => import('@/views/dashboard/Analysis'), name: 'home', meta: { title: '首页', isTab: true } },
-    { path: '/villageCollective', component: () => import('@/views/dashboard/villageCollective'), name: 'villageCollective', meta: { title: '经济画像', isTab: true } }
+    { path: '/villageCollective', component: () => import('@/views/dashboard/villageCollective'), name: 'villageCollective', meta: { title: '村集体经济信用画像', isTab: true } },
+    { path: '/village360', component: () => import('@/views/dashboard/village360'), name: 'village360', meta: { title: '360°全域村集体画像', isTab: true } }
   ]
 }
 

@@ -17,7 +17,7 @@
           <div class="titleCon1">
             <div class="title">村集体经济信用评级</div>
             <div class="jibie">{{villageTotalScoreLevelDesc}}</div>
-            <radarchart ref="radarList1" style="width: 100%;height: 344px;"></radarchart>
+            <radarchart ref="radarList" style="width: 100%;height: 344px;"></radarchart>
           </div>
         </div>
         <div class="topRight">
@@ -124,11 +124,11 @@ export default {
         }
       this.getHistoryByRegName(days)
     },
-    to360(){
-      location.href = '/village360.html?searchVal='+this.searchVal
+    to360(){ 
+      this.$router.push({ path:'/village360', query:{ searchVal:this.searchVal } });
     },
     toBack(){
-      location.href = '/credit.html'
+      this.$router.push({ path:'/Analysis'});
     },
     getByRegName() {
       this.$http.get(`http://103.89.185.113:28081/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
@@ -147,7 +147,7 @@ export default {
         this.radarList.value[4] = res.data.villageFarmerScore;	
         this.radarList.num = res.data.villageTotalScore
         this.$nextTick(()=>{
-          this.$refs.radarList1.init(this.radarList)
+          this.$refs.radarList.init(this.radarList)
         });
         // 村集体经济发展指数
         let newArr = [0, 0, 0, 0, 0] 
