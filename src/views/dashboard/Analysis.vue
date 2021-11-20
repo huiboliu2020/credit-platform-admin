@@ -42,19 +42,19 @@
                 </el-form>
                 <div class="search-bt flex-center-justify-center">
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_1.png')" fit="cover"></el-image>
+                        <el-image class="img" :src="require('@/assets/img/credit/pic_1.png')" fit="cover"></el-image>
                         <p>专属农村数据</p>
                     </div>
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_2.png')"  fit="cover"></el-image>
+                        <el-image  class="img" :src="require('@/assets/img/credit/pic_2.png')"  fit="cover"></el-image>
                         <p>数据维度丰富</p>
                     </div>
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_3.png')"  fit="cover"></el-image>
+                        <el-image  class="img" :src="require('@/assets/img/credit/pic_3.png')"  fit="cover"></el-image>
                         <p>信息安全合规</p>
                     </div>
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_4.png')"  fit="cover"></el-image>
+                        <el-image  class="img" :src="require('@/assets/img/credit/pic_4.png')"  fit="cover"></el-image>
                         <p>服务便捷高效</p>
                     </div>
                 </div>
@@ -129,9 +129,9 @@ export default {
         toSearch () {
             this.$refs['ruleForm'].validate((valid) => {
                 if (valid) {
-                  this.$router.push({ path:'/villageCollective', query:{ searchVal:this.ruleForm.search } });
-                    // if(this.label == 1) location.href = '/creditDetail.html?searchVal='+this.ruleForm.search
-                    // else  location.href = '/villageCollective.html?searchVal='+this.ruleForm.search
+                  
+                  if(this.label == 1) this.$router.push({ path:'/creditDetail', query:{ searchVal:this.ruleForm.search } });
+                  else  this.$router.push({ path:'/villageCollective', query:{ searchVal:this.ruleForm.search } });
                 } else {
                     return false;
                 }
@@ -181,6 +181,7 @@ export default {
 </script>
 
 <style lang="scss" scoped> 
+
   /deep/.el-card__body{
     padding: 0;
   }
@@ -197,13 +198,13 @@ export default {
 }
 .container {
   width: 100%;
-  min-height: 100vh;
+  height: calc(calc(100vh - 50px - 38px - 30px) - 2px);
   box-sizing: border-box;
   min-width: 1200px;
   .banner-container {
     position: relative;
     width: 100%;
-    height: 970px;
+    height: 100%;
     background: url('~@/assets/img/credit/banner.png') no-repeat;
     background-position: center center;
     background-size: cover;
@@ -211,7 +212,7 @@ export default {
     .banner-box {
       width: 1200px;
       margin: 0 auto;
-      padding-top: 263px;
+      padding-top: 110px;
       .tip{
         font-size: 43px;
         font-weight: 500;
@@ -285,7 +286,7 @@ export default {
         .search-bt-item{
           text-align: center;
           margin: 0 60px;
-          img{
+          .img{
             width: 90px;
             height: 90px;
             margin-bottom: 10px;

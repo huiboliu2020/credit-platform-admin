@@ -35,7 +35,8 @@ export const moduleRoutes = {
   children: [
     { path: '/home', component: () => import('@/views/dashboard/Analysis'), name: 'home', meta: { title: '首页', isTab: true } },
     { path: '/villageCollective', component: () => import('@/views/dashboard/villageCollective'), name: 'villageCollective', meta: { title: '村集体经济信用画像', isTab: true } },
-    { path: '/village360', component: () => import('@/views/dashboard/village360'), name: 'village360', meta: { title: '360°全域村集体画像', isTab: true } }
+    { path: '/village360', component: () => import('@/views/dashboard/village360'), name: 'village360', meta: { title: '360°全域村集体画像', isTab: true } },
+    { path: '/creditDetail', component: () => import('@/views/dashboard/creditDetail'), name: 'creditDetail', meta: { title: '农业经营主体信用', isTab: true } }
   ]
 }
 
