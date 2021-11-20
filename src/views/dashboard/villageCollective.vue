@@ -28,16 +28,15 @@
               <div> 良好<div class="span lianghao"></div>优秀<div class="span youxiu"></div> </div>
             </div>
           </div>
-          <!-- <barchart ref="villageScore" style="width: 100%;height: 344px;"></barchart> -->
+          <barchart ref="villageScore" style="width: 100%;height: 344px;"></barchart>
           
         </div>
       </div>
       <div class="center">
         <div class="titleCon1">
           <div class="title">村经济发展指数详情</div>
-          <!-- <div class="icon"><img src="img/villageCollective/position.png" alt=""> 唐山市丰南区大桥镇小桥村</div> -->
         </div>
-        <!-- <list :data="centerList" :line="0"></list> -->
+        <list :data="centerList" :line="0"></list>
       </div>
       <div class="bottom">
         <div class="titleCon1">
@@ -45,8 +44,7 @@
           <ul class="dateList">
             <li :class="{'active':isActive==index}" v-for="(item,index) in dateList" @click="getListByDate(index,item.val)"> {{item.name}}</li>
           </ul>
-          <!-- <linechart style="width:100%;height:450px;" :data="regNameList"></linechart> -->
-          
+          <linechart style="width:100%;height:450px;" :data="regNameList"></linechart>
         </div>
       </div>
     </div>
@@ -55,6 +53,9 @@
 
 <script>
 import radarchart from '@/components/dashboard/radarchart'
+import barchart from '@/components/dashboard/barchart'
+import list from '@/components/dashboard/list'
+import linechart from '@/components/dashboard/linechart'
 export default {
   data () {
     return {
@@ -85,14 +86,14 @@ export default {
         value:[0, 0, 0, 0, 0] 
       },
       centerList:[
-        {title:'村集体资产总额',num:'0',percentage:'0%',bg:'img/villageCollective/bg1.png',color:'#355AED'},
-        {title:'村集体近三年平均每年经营收入',num:'0',percentage:'0%',bg:'img/villageCollective/bg2.png',color:'#25C061'},
-        {title:'村集体净资产',num:'0',percentage:'0%',bg:'img/villageCollective/bg3.png',color:'#5535ED'},
-        {title:'村集体人数',num:'0',percentage:'0%',bg:'img/villageCollective/bg2.png',color:'#25C061'},
-        {title:'经营所得占村集体所有收入百分比',num:'0',percentage:'0%',bg:'img/villageCollective/bg4.png',color:'#41AD90'},
-        {title:'村集体近三年平均每年总收入',num:'0',percentage:'0%',bg:'img/villageCollective/bg1.png',color:'#355AED'},
-        {title:'村集体负债率',num:'0',percentage:'0%',bg:'img/villageCollective/bg6.png',color:'#E86666'},
-        {title:'村集体债务总额',num:'0',percentage:'0%',bg:'img/villageCollective/bg5.png',color:'#ED5B35'},
+        {title:'村集体资产总额',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg1.png'),color:'#355AED'},
+        {title:'村集体近三年平均每年经营收入',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg2.png'),color:'#25C061'},
+        {title:'村集体净资产',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg3.png'),color:'#5535ED'},
+        {title:'村集体人数',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg2.png'),color:'#25C061'},
+        {title:'经营所得占村集体所有收入百分比',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg4.png'),color:'#41AD90'},
+        {title:'村集体近三年平均每年总收入',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg1.png'),color:'#355AED'},
+        {title:'村集体负债率',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg6.png'),color:'#E86666'},
+        {title:'村集体债务总额',num:'0',percentage:'0%',bg:require('../../assets/img/villageCollective/bg5.png'),color:'#ED5B35'},
       ],
       regNameList:{
         smooth:false,
@@ -109,7 +110,7 @@ export default {
     this.searchVal = this.$route.query.searchVal;
     this.getByRegName();
    
-    // this.getHistoryByRegName('90');
+    this.getHistoryByRegName('90');
   },
   methods: {
     // 村集体经济发展指数变化趋势
@@ -133,7 +134,6 @@ export default {
       this.$http.get(`http://103.89.185.113:28081/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
       }}).then(({ data: res }) => {
-        console.log('@@@@@@@',res.data)
         if (res.code !== 0) {
           return this.$message.error(res.msg)
         }
@@ -149,51 +149,51 @@ export default {
         this.$nextTick(()=>{
           this.$refs.radarList1.init(this.radarList)
         });
-        
-        
-
         // 村集体经济发展指数
-        // let newArr = [0, 0, 0, 0, 0] 
-        // newArr[0] = res.data.villageFarmerScore;	
-        // newArr[1] = res.data.villageCashScore;	
-        // newArr[2] = res.data.villageAssetScore;	
-        // newArr[3] = res.data.villageLiabilitiesScore;	
-        // newArr[4] = res.data.villageIncomeScore;	
-        // newArr.sort(function (a, b) {
-        //   return a-b;
-        // });
-        // newArr.forEach((val,ind) => {
-        //   if(val<60){
-        //     this.villageScore.color[ind]=[ {offset: 0, color: '#EE2121'}, {offset: 1, color: '#FFFFFF'}]
-        //   }else if(60<=val && val<70){
-        //     this.villageScore.color[ind]=[ {offset: 0, color: '#FF8428'}, {offset: 1, color: '#FFFFFF'}]
-        //   }else if(70<=val&&val<80){
-        //     this.villageScore.color[ind]=[ {offset: 0, color: '#39BA90'}, {offset: 1, color: '#FFFFFF'}]
-        //   }else if(80<=val&&val<100){
-        //     this.villageScore.color[ind]=[ {offset: 0, color: '#4688FF'}, {offset: 1, color: '#FFFFFF'}]
-        //   }
-        // })
-        // this.villageScore.value = newArr
-        // this.$refs.villageScore.init(this.villageScore)
+        let newArr = [0, 0, 0, 0, 0] 
+        newArr[0] = res.data.villageFarmerScore;	
+        newArr[1] = res.data.villageCashScore;	
+        newArr[2] = res.data.villageAssetScore;	
+        newArr[3] = res.data.villageLiabilitiesScore;	
+        newArr[4] = res.data.villageIncomeScore;	
+        newArr.sort(function (a, b) {
+          return a-b;
+        });
+        newArr.forEach((val,ind) => {
+          if(val<60){
+            this.villageScore.color[ind]=[ {offset: 0, color: '#EE2121'}, {offset: 1, color: '#FFFFFF'}]
+          }else if(60<=val && val<70){
+            this.villageScore.color[ind]=[ {offset: 0, color: '#FF8428'}, {offset: 1, color: '#FFFFFF'}]
+          }else if(70<=val&&val<80){
+            this.villageScore.color[ind]=[ {offset: 0, color: '#39BA90'}, {offset: 1, color: '#FFFFFF'}]
+          }else if(80<=val&&val<100){
+            this.villageScore.color[ind]=[ {offset: 0, color: '#4688FF'}, {offset: 1, color: '#FFFFFF'}]
+          }
+        })
+        this.villageScore.value = newArr
+        this.$nextTick(()=>{
+          this.$refs.villageScore.init(this.villageScore)
+        });
+       
 
         // 村经济发展指数详情
-        // this.centerList[0].num = res.data.totalAssetScore;	
-        // this.centerList[1].num = res.data.last3yearAvgOperateIncomeScore;	
-        // this.centerList[2].num = res.data.totalNetAssetScore;	
-        // this.centerList[3].num = res.data.farmerNumScore;	
-        // this.centerList[4].num = res.data.operateIncomeRatioScore;	
-        // this.centerList[5].num = res.data.last3yearAvgTotalIncomeScore;	
-        // this.centerList[6].num = res.data.liabilitiesRatioScore;	
-        // this.centerList[7].num = res.data.totalLiabilitiesScore;	
+        this.centerList[0].num = res.data.totalAssetScore;	
+        this.centerList[1].num = res.data.last3yearAvgOperateIncomeScore;	
+        this.centerList[2].num = res.data.totalNetAssetScore;	
+        this.centerList[3].num = res.data.farmerNumScore;	
+        this.centerList[4].num = res.data.operateIncomeRatioScore;	
+        this.centerList[5].num = res.data.last3yearAvgTotalIncomeScore;	
+        this.centerList[6].num = res.data.liabilitiesRatioScore;	
+        this.centerList[7].num = res.data.totalLiabilitiesScore;	
 
-        // this.centerList[0].percentage = res.data.totalAssetRankRatio;	
-        // this.centerList[1].percentage = res.data.last3yearAvgOperateIncomeRankRatio;	
-        // this.centerList[2].percentage = res.data.totalNetAssetRankRatio;	
-        // this.centerList[3].percentage = res.data.farmerNumRankRatio;	
-        // this.centerList[4].percentage = res.data.operateIncomeRatioRankRatio;	
-        // this.centerList[5].percentage = res.data.last3yearAvgTotalIncomeRankRatio;	
-        // this.centerList[6].percentage = res.data.liabilitiesRatioRankRatio;	
-        // this.centerList[7].percentage = res.data.totalLiabilitiesRatio;
+        this.centerList[0].percentage = res.data.totalAssetRankRatio;	
+        this.centerList[1].percentage = res.data.last3yearAvgOperateIncomeRankRatio;	
+        this.centerList[2].percentage = res.data.totalNetAssetRankRatio;	
+        this.centerList[3].percentage = res.data.farmerNumRankRatio;	
+        this.centerList[4].percentage = res.data.operateIncomeRatioRankRatio;	
+        this.centerList[5].percentage = res.data.last3yearAvgTotalIncomeRankRatio;	
+        this.centerList[6].percentage = res.data.liabilitiesRatioRankRatio;	
+        this.centerList[7].percentage = res.data.totalLiabilitiesRatio;
         
       }).catch(() => {
         this.$message.error('网络不给力，请稍后重试1');
@@ -201,25 +201,24 @@ export default {
     },
     getHistoryByRegName: function(days) {
       // 全部 days:-1000
-      axiosGetRequstBigData('/api/economyscore/getHistoryByRegName',{
-        regName: this.searchVal,
-        days:days
-      }).then(function (res) {
-          if(res.code==0){ 
-            res.data.reverse().forEach(val => {
-              this.regNameList.xName.push(val.statDate)
-              this.regNameList.yValue.push(val.villageTotalScore)
-            })
-          }else{
-              this.$message.error(res.msg);
-          }
-      }.bind(this)).catch(function (err) {
-          this.$message.error('网络不给力，请稍后重试');
-      }.bind(this))
+      this.$http.get(`http://103.89.185.113:28081/api/economyscore/getHistoryByRegName?regName=${this.searchVal}&days=${days}`,{headers:{
+               token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
+      }}).then(({ data: res }) => {
+        if (res.code !== 0) {
+          return this.$message.error(res.msg)
+        }
+        res.data.reverse().forEach(val => {
+          this.regNameList.xName.push(val.statDate)
+          this.regNameList.yValue.push(val.villageTotalScore)
+        })
+        
+      }).catch(() => {
+        this.$message.error('网络不给力，请稍后重试1');
+      })
     }
   },
   components:{
-    radarchart
+    radarchart,barchart,list,linechart
   }
 }
 </script>
@@ -382,127 +381,10 @@ export default {
             font-family: SourceHanSansCN-Regular, SourceHanSansCN;
             font-weight: 400;
             color: #111111;
-            img{
+            .img{
                 width: 13px;
                 height: 16px;
                 vertical-align: bottom;
-            }
-        }
-        .centerBox{
-            margin-top: 60px;
-            box-sizing: border-box;
-            position: relative;
-            .imgBox{
-                width: 720px;
-                height: 439px;
-                margin: 0 auto;
-                text-align: center;
-                position: relative;
-                top: 100px;
-                .imgc{
-                    width: 585px;
-                    height: 378px;
-                    position: absolute;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%,-50%);
-                    animation: myfirst 3s infinite;
-                }
-                @keyframes myfirst {
-                    0% {
-                        transform: translate(-50%, -50%);
-                    }
-                    50% {
-                        transform: translate(-50%, -55%);
-                    }
-                    100% {
-                        transform: translate(-50%, -50%);
-                    }
-                } 
-                .imgline{
-                    width: 720px;
-                    height: 439px;
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                }
-            }
-            .list{
-                .item{
-                    width: 210px;
-                    text-align: center;
-                    position: absolute;
-                    
-                    .title{
-                        font-size: 14px;
-                        font-family: SourceHanSansCN-Medium, SourceHanSansCN;
-                        font-weight: 500;
-                        color: #25C061;
-                        .span{
-                            display: block;
-                            width: 180px;
-                            margin: 7px auto 0;
-                            border-bottom: 1px solid;
-                        }
-                    }
-                    .bg{
-                        width: 180px;
-                        height: 76px;
-                        margin: 4px auto 0;
-                        .num{
-                            padding-top: 10px;
-                            font-size: 22px;
-                            font-family: DINPro-Bold, DINPro;
-                            font-weight: bold;
-                            color: #FFFFFF;
-                            .span.fen{
-                                font-size: 14px;
-                                font-family: SourceHanSansCN-Regular, SourceHanSansCN;
-                                font-weight: 400;
-                                color: #FFFFFF;
-                            }
-                        }
-                        .percentage{
-                            font-size: 14px;
-                            font-family: SourceHanSansCN-Regular, SourceHanSansCN;
-                            font-weight: 400;
-                            color: #FFFFFF;
-                            padding: 10px 0 14px;
-                        }
-                    }
-                }
-                .item:first-child{
-                    top: 76px;
-                    left: 135px;
-                }
-                .item:nth-child(2){
-                    top: 230px;
-                    left: 135px;
-                }
-                .item:nth-child(3){
-                    top: 384px;
-                    left: 135px;
-                }
-                .item:nth-child(4){
-                    top: -10px;
-                    left: 42%;
-                }
-                .item:nth-child(5){
-                    bottom: -210px;
-                    left: 43%;
-                }
-                .item:nth-child(6){
-                    top: 76px;
-                    right: 135px;
-                }
-                .item:nth-child(7){
-                    top: 230px;
-                    right: 135px;
-                }
-                .item:nth-child(8){
-                    top: 384px;
-                    right: 135px;
-                }
             }
         }
     }

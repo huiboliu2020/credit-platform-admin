@@ -16,7 +16,6 @@
             this.drawRadar();
         },
         drawRadar(){ 
-            console.log('radar',this.newData)
             const dataname = this.newData.name;
             const value1 = this.newData.value;
             const num = this.newData.num;

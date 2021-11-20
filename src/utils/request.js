@@ -15,7 +15,6 @@ const http = axios.create({
  * 请求拦截
  */
 http.interceptors.request.use(config => {
-  console.log('pppppppp',config)
   if(config.headers.token1){
     config.headers['token'] = config.headers.token1
   }else {
