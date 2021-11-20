@@ -34,6 +34,7 @@ import {
   toFixed
 } from '@/utils/validate'
 import moment from 'moment' // 导入模块
+import * as echarts from 'echarts'
 
 import Print from 'vue-print-nb'
 Vue.use(Print)
@@ -62,6 +63,7 @@ Vue.use(renProcessDetail)
 Vue.use(regionTreeselect)
 
 // 挂载全局
+Vue.prototype.$echarts = echarts
 Vue.prototype.$http = http
 Vue.prototype.$hasPermission = hasPermission
 Vue.prototype.$getDictLabel = getDictLabel

@@ -129,8 +129,9 @@ export default {
         toSearch () {
             this.$refs['ruleForm'].validate((valid) => {
                 if (valid) {
-                    if(this.label == 1) location.href = '/creditDetail.html?searchVal='+this.ruleForm.search
-                    else  location.href = '/villageCollective.html?searchVal='+this.ruleForm.search
+                  this.$router.push({ path:'/villageCollective', query:{ searchVal:this.ruleForm.search } });
+                    // if(this.label == 1) location.href = '/creditDetail.html?searchVal='+this.ruleForm.search
+                    // else  location.href = '/villageCollective.html?searchVal='+this.ruleForm.search
                 } else {
                     return false;
                 }

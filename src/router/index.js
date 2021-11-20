@@ -33,7 +33,8 @@ export const moduleRoutes = {
   redirect: { name: 'home' },
   meta: { title: '主入口布局' },
   children: [
-    { path: '/home', component: () => import('@/views/dashboard/Analysis'), name: 'home', meta: { title: '首页', isTab: true } }
+    { path: '/home', component: () => import('@/views/dashboard/Analysis'), name: 'home', meta: { title: '首页', isTab: true } },
+    { path: '/villageCollective', component: () => import('@/views/dashboard/villageCollective'), name: 'villageCollective', meta: { title: '经济画像', isTab: true } }
   ]
 }
 
