@@ -121,6 +121,10 @@ export default {
 .flex {
     display: flex;
 }
+.flex-center {
+    display: flex;
+    align-items: center;
+}
 .container {
   width: 100%;
   min-height: 100vh;
