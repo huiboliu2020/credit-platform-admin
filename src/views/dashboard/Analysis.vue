@@ -78,8 +78,8 @@ export default {
         },
         rules: {
             search: [
-                { required: true, message: '请输入新型农业经营主体', trigger: 'change' } 
-            ] 
+                { required: true, message: '请输入新型农业经营主体', trigger: 'change' }
+            ]
         }
     }
   },
@@ -92,7 +92,7 @@ export default {
     destroyed() {
         // 销毁事件
         window.removeEventListener("keydown", this.keyDown, false);
-    }, 
+    },
     methods: {
         selectChanged(value) {
             this.options = [];
@@ -110,17 +110,17 @@ export default {
         // 是否显示下拉框
         isShowSelectOptions(isShowSelectOptions){
             if(!isShowSelectOptions) this.$refs.select.blur();
-        }, 
+        },
         keyDown(e) {
             if (e.keyCode === 13) {
-                this.toSearch(); 
+                this.toSearch();
             }
         },
         // 模糊搜索下拉框
         remoteMethod(query) {
-            if (query !== '') { 
+            if (query !== '') {
                 this.loading = true;
-                if(this.label == 1)this.getZhuTi(query) 
+                if(this.label == 1)this.getZhuTi(query)
                 else this.getCunJiTi(query)
             } else {
                 this.options = [];
@@ -136,10 +136,10 @@ export default {
                     return false;
                 }
             });
-            
+
         },
         getZhuTi(query){
-            this.$http.get(`http://103.89.185.183:9999/cms/openApi/nameOptions?businessName=${query}`).then(({ data: res }) => {
+            this.$http.get(`${window.SITE_CONFIG.xinNongYun}cms/openApi/nameOptions?businessName=${query}`).then(({ data: res }) => {
               if (res.code !== 0) {
                 return this.$message.error(res.msg)
               }
@@ -149,13 +149,13 @@ export default {
                   console.log(333333,item.name,query)
                   // return item.name.indexOf(query) > -1 ;
                   return item.name ;
-              }); 
+              });
             }).catch(() => {
               this.$message.error('网络不给力，请稍后重试');
             })
         },
         getCunJiTi(query){
-             this.$http.get(`http://103.89.185.113:28081//api/economyscore/getFullRegName?regName=${query}`,{headers:{
+             this.$http.get(`${window.SITE_CONFIG.bigData}api/economyscore/getFullRegName?regName=${query}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
              }}).then(({ data: res }) => {
               if (res.code !== 0) {
@@ -180,8 +180,7 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped> 
-
+<style lang="scss" scoped>
   /deep/.el-card__body{
     padding: 0;
   }
@@ -318,7 +317,7 @@ export default {
    /deep/.el-form-item__error{
     left: 180px;
   }
- 
+
    /deep/.el-select.selectLeft{
     width: 160px;
     .el-input__inner{
