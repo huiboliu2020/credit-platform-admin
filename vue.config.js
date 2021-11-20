@@ -16,7 +16,7 @@ module.exports = {
   productionSourceMap: false,
   devServer: {
     open: true,
-    port: 8006,
+    port: 8004,
     overlay: {
       errors: true,
       warnings: true
