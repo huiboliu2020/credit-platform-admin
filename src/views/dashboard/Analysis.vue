@@ -42,19 +42,19 @@
                 </el-form>
                 <div class="search-bt flex-center-justify-center">
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_1.png')" fit="cover"></el-image>
+                        <el-image class="img" :src="require('@/assets/img/credit/pic_1.png')" fit="cover"></el-image>
                         <p>专属农村数据</p>
                     </div>
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_2.png')"  fit="cover"></el-image>
+                        <el-image  class="img" :src="require('@/assets/img/credit/pic_2.png')"  fit="cover"></el-image>
                         <p>数据维度丰富</p>
                     </div>
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_3.png')"  fit="cover"></el-image>
+                        <el-image  class="img" :src="require('@/assets/img/credit/pic_3.png')"  fit="cover"></el-image>
                         <p>信息安全合规</p>
                     </div>
                     <div class="search-bt-item">
-                        <el-image style="width: 100px; height: 100px" :src="require('@/assets/img/credit/pic_4.png')"  fit="cover"></el-image>
+                        <el-image  class="img" :src="require('@/assets/img/credit/pic_4.png')"  fit="cover"></el-image>
                         <p>服务便捷高效</p>
                     </div>
                 </div>
@@ -78,8 +78,8 @@ export default {
         },
         rules: {
             search: [
-                { required: true, message: '请输入新型农业经营主体', trigger: 'change' } 
-            ] 
+                { required: true, message: '请输入新型农业经营主体', trigger: 'change' }
+            ]
         }
     }
   },
@@ -92,7 +92,7 @@ export default {
     destroyed() {
         // 销毁事件
         window.removeEventListener("keydown", this.keyDown, false);
-    }, 
+    },
     methods: {
         selectChanged(value) {
             this.options = [];
@@ -110,17 +110,17 @@ export default {
         // 是否显示下拉框
         isShowSelectOptions(isShowSelectOptions){
             if(!isShowSelectOptions) this.$refs.select.blur();
-        }, 
+        },
         keyDown(e) {
             if (e.keyCode === 13) {
-                this.toSearch(); 
+                this.toSearch();
             }
         },
         // 模糊搜索下拉框
         remoteMethod(query) {
-            if (query !== '') { 
+            if (query !== '') {
                 this.loading = true;
-                if(this.label == 1)this.getZhuTi(query) 
+                if(this.label == 1)this.getZhuTi(query)
                 else this.getCunJiTi(query)
             } else {
                 this.options = [];
@@ -129,17 +129,17 @@ export default {
         toSearch () {
             this.$refs['ruleForm'].validate((valid) => {
                 if (valid) {
-                  this.$router.push({ path:'/villageCollective', query:{ searchVal:this.ruleForm.search } });
-                    // if(this.label == 1) location.href = '/creditDetail.html?searchVal='+this.ruleForm.search
-                    // else  location.href = '/villageCollective.html?searchVal='+this.ruleForm.search
+                  
+                  if(this.label == 1) this.$router.push({ path:'/creditDetail', query:{ searchVal:this.ruleForm.search } });
+                  else  this.$router.push({ path:'/villageCollective', query:{ searchVal:this.ruleForm.search } });
                 } else {
                     return false;
                 }
             });
-            
+
         },
         getZhuTi(query){
-            this.$http.get(`http://103.89.185.183:9999/cms/openApi/nameOptions?businessName=${query}`).then(({ data: res }) => {
+            this.$http.get(`${window.SITE_CONFIG.xinNongYun}cms/openApi/nameOptions?businessName=${query}`).then(({ data: res }) => {
               if (res.code !== 0) {
                 return this.$message.error(res.msg)
               }
@@ -149,13 +149,13 @@ export default {
                   console.log(333333,item.name,query)
                   // return item.name.indexOf(query) > -1 ;
                   return item.name ;
-              }); 
+              });
             }).catch(() => {
               this.$message.error('网络不给力，请稍后重试');
             })
         },
         getCunJiTi(query){
-             this.$http.get(`http://103.89.185.113:28081//api/economyscore/getFullRegName?regName=${query}`,{headers:{
+             this.$http.get(`${window.SITE_CONFIG.bigData}api/economyscore/getFullRegName?regName=${query}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
              }}).then(({ data: res }) => {
               if (res.code !== 0) {
@@ -180,7 +180,7 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped> 
+<style lang="scss" scoped>
   /deep/.el-card__body{
     padding: 0;
   }
@@ -197,13 +197,13 @@ export default {
 }
 .container {
   width: 100%;
-  min-height: 100vh;
+  height: calc(calc(100vh - 50px - 38px - 30px) - 2px);
   box-sizing: border-box;
   min-width: 1200px;
   .banner-container {
     position: relative;
     width: 100%;
-    height: 970px;
+    height: 100%;
     background: url('~@/assets/img/credit/banner.png') no-repeat;
     background-position: center center;
     background-size: cover;
@@ -211,7 +211,7 @@ export default {
     .banner-box {
       width: 1200px;
       margin: 0 auto;
-      padding-top: 263px;
+      padding-top: 110px;
       .tip{
         font-size: 43px;
         font-weight: 500;
@@ -285,7 +285,7 @@ export default {
         .search-bt-item{
           text-align: center;
           margin: 0 60px;
-          img{
+          .img{
             width: 90px;
             height: 90px;
             margin-bottom: 10px;
@@ -317,7 +317,7 @@ export default {
    /deep/.el-form-item__error{
     left: 180px;
   }
- 
+
    /deep/.el-select.selectLeft{
     width: 160px;
     .el-input__inner{

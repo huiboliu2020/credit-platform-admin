@@ -4,7 +4,8 @@
       <div class="titleCon">
         <div class="title">{{searchVal}} <br> <div class="span">360°全域村集体画像</div>  </div>
         <div class="icon" @click="to360">
-          <el-image class="img" :src="require('@/assets/img/villageCollective/icon.png')" fit="cover"></el-image>村集体经济信用画像</div>
+          <el-image class="img" :src="require('@/assets/img/villageCollective/icon.png')" fit="cover"></el-image> 村集体经济信用画像 
+        </div>
       </div>
       <div class="publicCon top box1">
         <div class="publicConL topLeft publicBg">
@@ -319,15 +320,15 @@ export default {
   created(){
     
   },
-  mounted: function () {
+  mounted() {
     this.searchVal = this.$route.query.searchVal;
     this.getByRegName();
     this.getHistoryByRegName('90');
     this.drawPie();
   },
  methods: {
-    to360:function(){
-      location.href = '/villageCollective.html?searchVal='+this.searchVal
+    to360(){
+      this.$router.push({ path:'/villageCollective', query:{ searchVal:this.searchVal } });
     },
       // 村集体经济发展指数变化趋势
     getListByDate(index,days){
@@ -338,7 +339,7 @@ export default {
         }
       this.getHistoryByRegName(days)
     },
-      getByRegName() {
+    getByRegName() {
       this.$http.get(`http://103.89.185.113:28081/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
       }}).then(({ data: res }) => {
@@ -407,7 +408,7 @@ export default {
         this.$message.error('网络不给力，请稍后重试1');
       })
     },
-    getHistoryByRegName: function(days) {
+    getHistoryByRegName(days) {
       // 全部 days:-1000
       this.$http.get(`http://103.89.185.113:28081/api/economyscore/getHistoryByRegName?regName=${this.searchVal}&days=${days}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
@@ -521,7 +522,8 @@ export default {
 }
 </script>
 
-<style lang="scss"> 
+
+<style lang="scss" scoped> 
   /deep/.el-card__body{
     padding: 0;
   }
@@ -1195,6 +1197,124 @@ export default {
                 top: 70%;
                 left: 50%;
                 transform: translate(-50%, -50%);
+            }
+        }
+    }
+}
+</style>
+<style lang="scss"> 
+  .box3{
+    .centerBox{
+        box-sizing: border-box;
+        position: relative;
+        .imgBox{
+            width: 517px;
+            height: 324px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            top: 100px;
+            .imgc{
+                width: 340px;
+                height: 196px;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%,-50%);
+                animation: dongHua 3s infinite;
+            }
+            @keyframes dongHua {
+                0% {
+                    transform: translate(-50%, -50%);
+                }
+                50% {
+                    transform: translate(-50%, -55%);
+                }
+                100% {
+                    transform: translate(-50%, -50%);
+                }
+            } 
+            .imgline{
+                width: 517px;
+                height: 324px;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+        }
+        .list{
+            .item{
+                width: 150px;
+                text-align: center;
+                position: absolute;
+                
+                .title{
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: #25C061;
+                    .span{
+                        display: block;
+                        width: 147px;
+                        margin: 7px auto 0;
+                        border-bottom: 1px solid;
+                    }
+                }
+                .bg{
+                    width: 147px;
+                    height: 62px;
+                    margin: 4px auto 0;
+                    .num{
+                        font-size: 22px;
+                        font-weight: bold;
+                        color: #FFFFFF;
+                        line-height: 28px;
+                        padding-top: 6px;
+                        .span.fen{
+                            display: inline-block;
+                            font-size: 14px;
+                            font-weight: 400;
+                            color: #FFFFFF;
+                        }
+                    }
+                    .percentage{
+                        font-size: 12px;
+                        font-weight: 400;
+                        color: #FFFFFF;
+                        padding-top: 3px;
+                    }
+                }
+            }
+            .item:first-child{
+                top: 64px;
+                left: 46px;
+            }
+            .item:nth-child(2){
+                top: 204px;
+                left: 46px;
+            }
+            .item:nth-child(3){
+                top: 364px;
+                left: 46px;
+            }
+            .item:nth-child(4){
+                top: 4px;
+                left: 42%;
+            }
+            .item:nth-child(5){
+                bottom: -210px;
+                left: 43%;
+            }
+            .item:nth-child(6){
+                top: 55px;
+                right: 46px;
+            }
+            .item:nth-child(7){
+                top: 230px;
+                right: 46px;
+            }
+            .item:nth-child(8){
+                top: 370px;
+                right: 46px;
             }
         }
     }
