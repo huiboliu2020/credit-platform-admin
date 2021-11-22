@@ -12,7 +12,15 @@
       </el-form-item>
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
-      <el-table-column prop="village_name" label="所属区划" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="village_name" label="所属区划" header-align="center" align="center">
+        <template slot-scope="scope">
+          <template v-if="scope.row.village_id != '-9999'">{{scope.row.village_name}}</template>
+          <template v-else-if="scope.row.town_id != '-9999'">{{scope.row.town_name}}</template>
+          <template v-else-if="scope.row.county_id != '-9999'">{{scope.row.county_name}}</template>
+          <template v-else-if="scope.row.city_id != '-9999'">{{scope.row.city_name}}</template>
+          <template v-else>{{scope.row.province_name}}</template>
+        </template>
+      </el-table-column>
       <el-table-column prop="asset_village_seq_code" label="资产编号" header-align="center" align="center" width="120px"/>
       <el-table-column prop="asset_name" label="资产名称" header-align="center" align="center"></el-table-column>
       <el-table-column prop="asset_class_desc" label="资产种类" header-align="center" align="center"></el-table-column>
