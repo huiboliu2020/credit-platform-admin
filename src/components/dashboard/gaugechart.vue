@@ -61,7 +61,8 @@ export default {
               length: "50%",
               width: 4,
               itemStyle: {
-                color: "#fff",
+                color: that.data1.fontColor,
+                
               },
             },
             axisTick: {
@@ -84,7 +85,7 @@ export default {
             },
             axisLabel: {
               color: that.data1.keDuColor,
-              distance: 40,
+              distance: 70,
               fontSize: 14,
             },
             detail: {

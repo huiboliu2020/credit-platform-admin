@@ -131,11 +131,11 @@ export default {
   box-sizing: border-box;
   .contain {
     position: relative;
-    width: 1200px;
+    width: 100%;
     margin: 0 auto;
     box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);
     .base-box{
-      width: 1200px;
+      width: 100%;
       min-height: 246px;
       background: #FFFFFF;
       padding: 16px;
@@ -246,7 +246,8 @@ export default {
             margin-top: 16px;
           }
           .rt{
-            width: 1088px;
+            // width: 1088px;
+            width: calc(100% - 200px);
             .tip{
               font-size: 16px;
               font-weight: 700;

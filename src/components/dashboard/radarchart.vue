@@ -7,11 +7,18 @@
     name: "radarChart", 
     data() {
       return {
-          newData:''
+          newData:'',
+          lineStyleColor:''
+
       }
     },
     methods: {
         init(obj){
+            if(obj.type && obj.type == '360'){
+                this.lineStyleColor = '#C9D7FF'
+            }else{
+                this.lineStyleColor = '#508FFF'
+            }
             this.newData = obj;
             this.drawRadar();
         },
@@ -57,7 +64,7 @@
                         show: true,
                         lineStyle: {
                             // color: '#fff',
-                            color: [that.newData.lineStyleColor].reverse(), // 网状线颜色
+                            color: that.lineStyleColor, // 网状线颜色
                         },
                     },
                     splitLine: {

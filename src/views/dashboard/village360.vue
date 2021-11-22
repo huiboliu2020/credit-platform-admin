@@ -59,8 +59,7 @@
         <div class="publicConL topLeft publicBg">
           <div class="titleCon1">
             <div class="title">信用户发展指数</div>
-          </div>
-          <!-- <ringchart2 style="width: 100%;height: 400px;"></ringchart2> -->
+          </div> 
           <div class="bingTu">
             <el-image class="img bingTu1" :src="require('@/assets/img/villageCollective/quan1.png')" fit="cover"></el-image>
             <el-image class="img bingTu2" :src="require('@/assets/img/villageCollective/quan2.png')" fit="cover"></el-image>
@@ -75,7 +74,7 @@
           <div class="titleCon1">
             <div class="title">信用户统计详情</div>
           </div>
-          <div id="piechart" style="width: 100%;height: 450px;"></div>
+          <piechart ref="piechart" style="width: 100%;height: 450px;"></piechart>
         </div>
       </div>
       <div class="publicCon box5">
@@ -124,7 +123,7 @@
               <div> 村民失信 <el-image class="img" :src="require('@/assets/img/villageCollective/bolang2.png')" fit="cover"></el-image> </div>
             </div>
           </div>
-          <!-- <linechartmore style="width:90%;height:350px;margin: 30px auto 0;" :data="zuiGuiShouJiList"></linechartmore> -->
+          <linechartmore style="width:90%;height:350px;margin: 30px auto 0;" :data="zuiGuiShouJiList"></linechartmore>
         </div>
       </div>
       <div class="publicCon box7">
@@ -195,6 +194,8 @@ import linechart from '@/components/dashboard/linechart'
 import gaugechart1 from '@/components/dashboard/gaugechart1'
 import gaugechart from '@/components/dashboard/gaugechart'
 import ringchart1 from '@/components/dashboard/ringchart1'
+import linechartmore from '@/components/dashboard/linechartMore'
+import piechart from '@/components/dashboard/piechart'
 export default {
   data () {
     return {
@@ -210,9 +211,10 @@ export default {
       ],
       
       radarList : {
+        type:'360',
         richColor:'#fff',
         areaStyleColor:'rgba(187, 204, 255, 1)',
-        lineStyleColor:'RGBA(201, 215, 255, 1)',
+        lineStyleColor:'rgba(201, 215, 255, 1)',
         richNameColor:"#000000",
         series:'rgba(47, 98, 246, 1)',
         name:['村资产', '村资金', '村债务', '村经营收入', '村人口'],
@@ -273,7 +275,7 @@ export default {
         num:[
           {value: '30'},
           {value: '77'},
-          {value: '88'}
+          {value: '88'}  
         ]
       },
       // 村组织领导能力指数
@@ -324,7 +326,7 @@ export default {
     this.searchVal = this.$route.query.searchVal;
     this.getByRegName();
     this.getHistoryByRegName('90');
-    this.drawPie();
+    this.$refs.piechart.drawPie(this.xinYongList)
   },
  methods: {
     to360(){
@@ -424,100 +426,10 @@ export default {
       }).catch(() => {
         this.$message.error('网络不给力，请稍后重试1');
       })
-    },
-    drawPie(){ 
-        var that = this;
-        let myChart = that.$echarts.init(document.getElementById('piechart'))
-        // 绘制图表
-        myChart.setOption({
-          title: {
-            text: "84%",
-            subtext: '完成部门占比',
-            x: 'center',
-            y: 'center',
-            textStyle: {
-                color: "#000",
-                fontSize: 30,
-                fontWeight: 'normal'
-            },
-            subtextStyle: {
-                color: "#000",
-                fontSize: 14,
-                fontWeight: 'normal'
-            }
-        },
-        tooltip: {
-            trigger: 'item'
-        },
-        color: [that.$echarts.graphic.LinearGradient(1, 1, 0, 0, [{
-              offset: 0,
-              color: '#FAD961'
-          },
-          {
-              offset: 0.9,
-              color: '#F76B1C'
-          }]), that.$echarts.graphic.LinearGradient(1, 1, 0, 0, [{
-              offset: 0,
-              color: '#34C39C'
-          },
-          {
-              offset: 0.9,
-              color: '#1B8FA6'
-          }]), that.$echarts.graphic.LinearGradient(1, 1, 0, 0, [{
-              offset: 0,
-              color: '#366FFF'
-          },
-          {
-              offset: 0.9,
-              color: '#1B2BC9'
-          }]), that.$echarts.graphic.LinearGradient(1, 1, 0, 0, [{
-              offset: 0,
-              color: '#FF8343'
-          },
-          {
-              offset: 0.9,
-              color: '#ED1212'
-          }])],
-        series: [{
-            type: 'pie',
-            center: ['50%', '50%'],
-            radius: ['35%', '55%'],
-            clockwise: true,
-            avoidLabelOverlap: true,
-            hoverOffset: 15,
-            label: {
-                show: true,
-                position: 'outside',
-                formatter: '{a|{b}：{d}%}\n{hr|}',
-                rich: {
-                    hr: {
-                        backgroundColor: 't',
-                        borderRadius: 3,
-                        width: 3,
-                        height: 3,
-                        padding: [3, 3, 0, -12]
-                    },
-                    a: {
-                        padding: [-30, 15, -20, 15]
-                    }
-                }
-            },
-            labelLine: {
-                normal: {
-                    length: 20,
-                    length2: 30,
-                    lineStyle: {
-                        width: 1
-                    }
-                }
-            },
-            data:  that.xinYongList.dataList
-        }]
-    });
+    } 
   },
-},
   components:{
-    radarchart,barchart,list,linechart,gaugechart1,gaugechart,ringchart1
+    radarchart,barchart,list,linechart,gaugechart1,gaugechart,ringchart1,linechartmore,piechart
   }
 }
 </script>
@@ -854,7 +766,7 @@ export default {
                 top: 50%;
                 left: 50%;
                 transform: translate(-50%, -50%);
-                z-index: 999;
+                z-index: 1;
             }
             .bingTu3{
                 width: 229px;
@@ -864,7 +776,7 @@ export default {
                 left: 50%;
                 margin-left:-115px;
                 margin-top:-114px;
-                z-index: 999;
+                z-index: 1;
                 animation: myfirst3 10s infinite linear;
             }
             @keyframes myfirst3 {
@@ -879,7 +791,7 @@ export default {
                 top: 50%;
                 left: 50%;
                 transform: translate(-50%, -50%);
-                z-index: 998;
+                z-index: 1;
             }
             .num{
                 font-size: 50px;
@@ -1007,7 +919,7 @@ export default {
                 top: 55%;
                 left: 50%;
                 transform: translate(-50%, -50%);
-                z-index: 998;
+                z-index: 1;
                 color: #FFFFFF;
             }
             .num{

@@ -25,7 +25,7 @@
                 itemStyle: {
                     normal: {
                         barBorderRadius: [10, 10, 0, 0],
-                        color: this.$echarts.graphic.LinearGradient(
+                        color: new this.$echarts.graphic.LinearGradient(
                             0, 0, 0, 1,
                             that.newData.color[key]
                         )

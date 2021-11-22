@@ -13,7 +13,6 @@
     watch: {
         data: {
             handler: function (newVal) {
-            console.log(newVal,44444444444);
                 if (newVal) {
                 this.$nextTick(_=>{
                     this.drawLine()
@@ -72,7 +71,7 @@
                             value:that.data.num2,
                             name: '',
                             itemStyle: {
-                                color: that.$echarts.graphic.LinearGradient(0, 1, 0, 0, [{
+                                color: new that.$echarts.graphic.LinearGradient(0, 1, 0, 0, [{
                                     offset: 0,
                                     color: '#348fe6'
                                 }, {
@@ -112,7 +111,7 @@
                             value: that.data.num2,
                             name: 'rose2',
                             itemStyle: { 
-                                color: that.$echarts.graphic.LinearGradient(0, 1, 0, 0, [{
+                                color: new that.$echarts.graphic.LinearGradient(0, 1, 0, 0, [{
                                     offset: 0,
                                     color: that.data.color[0]
                                 }, {

@@ -223,6 +223,11 @@ export default {
 </script>
 
 <style lang="scss" scoped> 
+ul,li{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
   /deep/.el-card__body{
     padding: 0;
   }
@@ -425,120 +430,122 @@ export default {
 }
 </style>
 <style lang="scss">
-.centerBox{
-    margin-top: 60px;
-    box-sizing: border-box;
-    position: relative;
-    .imgBox{
-        width: 720px;
-        height: 439px;
-        margin: 0 auto;
-        text-align: center;
-        position: relative;
-        top: 100px;
-        .imgc{
-            width: 585px;
-            height: 378px;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%,-50%);
-            animation: myfirst 3s infinite;
-        }
-        @keyframes myfirst {
-            0% {
-                transform: translate(-50%, -50%);
-            }
-            50% {
-                transform: translate(-50%, -55%);
-            }
-            100% {
-                transform: translate(-50%, -50%);
-            }
-        } 
-        .imgline{
-            width: 720px;
-            height: 439px;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
-    }
-    .list{
-        .item{
-            width: 210px;
-            text-align: center;
-            position: absolute;
-            
-            .title{
-                font-size: 14px;
-                font-weight: 500;
-                color: #25C061;
-                .span{
-                    display: block;
-                    width: 180px;
-                    margin: 7px auto 0;
-                    border-bottom: 1px solid;
-                }
-            }
-            .bg{
-                width: 180px;
-                height: 76px;
-                margin: 4px auto 0;
-                .num{
-                    padding-top: 10px;
-                    font-size: 22px;
-                    font-family: DINPro-Bold, DINPro;
-                    font-weight: bold;
-                    color: #FFFFFF;
-                    .span.fen{
-                        font-size: 14px;
-                        font-family: SourceHanSansCN-Regular, SourceHanSansCN;
-                        font-weight: 400;
-                        color: #FFFFFF;
-                    }
-                }
-                .percentage{
-                    font-size: 14px;
-                    font-family: SourceHanSansCN-Regular, SourceHanSansCN;
-                    font-weight: 400;
-                    color: #FFFFFF;
-                    padding: 10px 0 14px;
-                }
-            }
-        }
-        .item:first-child{
-            top: 76px;
-            left: 135px;
-        }
-        .item:nth-child(2){
-            top: 230px;
-            left: 135px;
-        }
-        .item:nth-child(3){
-            top: 384px;
-            left: 135px;
-        }
-        .item:nth-child(4){
-            top: -10px;
-            left: 42%;
-        }
-        .item:nth-child(5){
-            bottom: -210px;
-            left: 43%;
-        }
-        .item:nth-child(6){
-            top: 76px;
-            right: 135px;
-        }
-        .item:nth-child(7){
-            top: 230px;
-            right: 135px;
-        }
-        .item:nth-child(8){
-            top: 384px;
-            right: 135px;
-        }
-    }
+.center{
+  .centerBox{
+      margin-top: 60px;
+      box-sizing: border-box;
+      position: relative;
+      .imgBox{
+          width: 720px;
+          height: 439px;
+          margin: 0 auto;
+          text-align: center;
+          position: relative;
+          top: 100px;
+          .imgc{
+              width: 585px;
+              height: 378px;
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%,-50%);
+              animation: myfirst 3s infinite;
+          }
+          @keyframes myfirst {
+              0% {
+                  transform: translate(-50%, -50%);
+              }
+              50% {
+                  transform: translate(-50%, -55%);
+              }
+              100% {
+                  transform: translate(-50%, -50%);
+              }
+          } 
+          .imgline{
+              width: 720px;
+              height: 439px;
+              position: absolute;
+              top: 0;
+              left: 0;
+          }
+      }
+      .list{
+          .item{
+              width: 210px;
+              text-align: center;
+              position: absolute;
+              
+              .title{
+                  font-size: 14px;
+                  font-weight: 500;
+                  color: #25C061;
+                  .span{
+                      display: block;
+                      width: 180px;
+                      margin: 7px auto 0;
+                      border-bottom: 1px solid;
+                  }
+              }
+              .bg{
+                  width: 180px;
+                  height: 76px;
+                  margin: 4px auto 0;
+                  .num{
+                      padding-top: 10px;
+                      font-size: 22px;
+                      font-family: DINPro-Bold, DINPro;
+                      font-weight: bold;
+                      color: #FFFFFF;
+                      .span.fen{
+                          font-size: 14px;
+                          font-family: SourceHanSansCN-Regular, SourceHanSansCN;
+                          font-weight: 400;
+                          color: #FFFFFF;
+                      }
+                  }
+                  .percentage{
+                      font-size: 14px;
+                      font-family: SourceHanSansCN-Regular, SourceHanSansCN;
+                      font-weight: 400;
+                      color: #FFFFFF;
+                      padding: 10px 0 14px;
+                  }
+              }
+          }
+          .item:first-child{
+              top: 76px;
+              left: 135px;
+          }
+          .item:nth-child(2){
+              top: 230px;
+              left: 135px;
+          }
+          .item:nth-child(3){
+              top: 384px;
+              left: 135px;
+          }
+          .item:nth-child(4){
+              top: -10px;
+              left: 42%;
+          }
+          .item:nth-child(5){
+              bottom: -210px;
+              left: 43%;
+          }
+          .item:nth-child(6){
+              top: 76px;
+              right: 135px;
+          }
+          .item:nth-child(7){
+              top: 230px;
+              right: 135px;
+          }
+          .item:nth-child(8){
+              top: 384px;
+              right: 135px;
+          }
+      }
+  }
 }
 </style>
