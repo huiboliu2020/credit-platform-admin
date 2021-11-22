@@ -17,7 +17,6 @@ export default {
   watch: {
     data1: {
       handler: function (newVal) {
-        console.log(newVal, 21122112);
         if (newVal) {
           this.$nextTick((_) => {
             this.drawgauge();

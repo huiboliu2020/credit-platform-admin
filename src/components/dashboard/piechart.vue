@@ -15,7 +15,6 @@
     },
     methods: {
         drawPie(obj){ 
-            console.log('饼图',obj)
             var that = this;
             let myChart = that.$echarts.init(document.getElementById('piechart'))
             // 绘制图表

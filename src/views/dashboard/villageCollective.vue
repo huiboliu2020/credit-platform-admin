@@ -130,7 +130,7 @@ export default {
       this.$router.push({ path:'/Analysis'});
     },
     getByRegName() {
-      this.$http.get(`http://103.89.185.113:28081/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
+      this.$http.get(`${window.SITE_CONFIG.bigData}/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
       }}).then(({ data: res }) => {
         if (res.code !== 0) {
@@ -200,7 +200,7 @@ export default {
     },
     getHistoryByRegName: function(days) {
       // 全部 days:-1000
-      this.$http.get(`http://103.89.185.113:28081/api/economyscore/getHistoryByRegName?regName=${this.searchVal}&days=${days}`,{headers:{
+      this.$http.get(`${window.SITE_CONFIG.bigData}/api/economyscore/getHistoryByRegName?regName=${this.searchVal}&days=${days}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
       }}).then(({ data: res }) => {
         if (res.code !== 0) {

@@ -105,7 +105,7 @@ export default {
     },
     methods:{ 
         getDetail() {
-            this.$http.get(`http://103.89.185.183:9999/cms/openApi/findByBusinessName?businessName=${this.searchVal}`).then(({ data: res }) => {
+            this.$http.get(`${window.SITE_CONFIG.xinNongYun}/cms/openApi/findByBusinessName?businessName=${this.searchVal}`).then(({ data: res }) => {
                 if (res.code !== 0) {
                     return this.$message.error(res.msg)
                 }

@@ -222,9 +222,9 @@ export default {
         num : 72
       },
       villageScore : {
-        color:[ [],[],[],[],[]],
-        name:['村人口发展指数', '村资金发展指数', '村资产发展指数', '村债务指标', '村经营收入发展指数'],
-        value:[0, 0, 0, 0, 0] 
+        color:[],
+        name:[],
+        value:[] 
       },
       
       centerList:[
@@ -342,7 +342,7 @@ export default {
       this.getHistoryByRegName(days)
     },
     getByRegName() {
-      this.$http.get(`http://103.89.185.113:28081/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
+      this.$http.get(`${window.SITE_CONFIG.bigData}/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
       }}).then(({ data: res }) => {
         if (res.code !== 0) {
@@ -361,27 +361,40 @@ export default {
           this.$refs.radarList.init(this.radarList)
         });
         // 村集体经济发展指数
-        let newArr = [0, 0, 0, 0, 0] 
-        newArr[0] = res.data.villageFarmerScore;	
-        newArr[1] = res.data.villageCashScore;	
-        newArr[2] = res.data.villageAssetScore;	
-        newArr[3] = res.data.villageLiabilitiesScore;	
-        newArr[4] = res.data.villageIncomeScore;	
+        let newArr=[
+          {name:'村人口发展指数',value:'',color:[]},
+          {name:'村资金发展指数',value:'',color:[]},
+          {name:'村资产发展指数',value:'',color:[]},
+          {name:'村债务指标',value:'',color:[]},
+          {name:'村经营收入发展指数',value:'',color:[]}
+        ]
+        newArr[0].value = res.data.villageFarmerScore;	
+        newArr[1].value = res.data.villageCashScore;	
+        newArr[2].value = res.data.villageAssetScore;	
+        newArr[3].value = res.data.villageLiabilitiesScore;	
+        newArr[4].value = res.data.villageIncomeScore;	
         newArr.sort(function (a, b) {
-          return a-b;
+          return a.value-b.value;
         });
-        newArr.forEach((val,ind) => {
-          if(val<60){
-            this.villageScore.color[ind]=[ {offset: 0, color: '#EE2121'}, {offset: 1, color: '#FFFFFF'}]
-          }else if(60<=val && val<70){
-            this.villageScore.color[ind]=[ {offset: 0, color: '#FF8428'}, {offset: 1, color: '#FFFFFF'}]
-          }else if(70<=val&&val<80){
-            this.villageScore.color[ind]=[ {offset: 0, color: '#39BA90'}, {offset: 1, color: '#FFFFFF'}]
-          }else if(80<=val&&val<100){
-            this.villageScore.color[ind]=[ {offset: 0, color: '#4688FF'}, {offset: 1, color: '#FFFFFF'}]
+        newArr.forEach((item,key) => {
+          if(item.value<60){
+            newArr[key].color = [ {offset: 0, color: '#EE2121'}, {offset: 1, color: '#FFFFFF'}]
+          }else if(60<=item.value && item.value<70){
+            newArr[key].color = [ {offset: 0, color: '#FF8428'}, {offset: 1, color: '#FFFFFF'}]
+          }else if(70<=item.value && item.value<80){
+            newArr[key].color = [ {offset: 0, color: '#39BA90'}, {offset: 1, color: '#FFFFFF'}]
+          }else if(80<=item.value && item.value<100){
+            newArr[key].color = [ {offset: 0, color: '#4688FF'}, {offset: 1, color: '#FFFFFF'}]
           }
         })
-        this.villageScore.value = newArr
+       
+        for(let i=0;i<newArr.length;i++){
+          let item1 = newArr[i];
+          this.villageScore.name.push(item1.name)
+          this.villageScore.color.push(item1.color)
+          this.villageScore.value.push(item1.value)
+        }
+        console.log('###',newArr)
         this.$nextTick(()=>{
           this.$refs.villageScore.init(this.villageScore)
         });
@@ -412,7 +425,7 @@ export default {
     },
     getHistoryByRegName(days) {
       // 全部 days:-1000
-      this.$http.get(`http://103.89.185.113:28081/api/economyscore/getHistoryByRegName?regName=${this.searchVal}&days=${days}`,{headers:{
+      this.$http.get(`${window.SITE_CONFIG.bigData}/api/economyscore/getHistoryByRegName?regName=${this.searchVal}&days=${days}`,{headers:{
                token1:'c0c2efd4a6d14d6dbcd746d4f918e87c'
       }}).then(({ data: res }) => {
         if (res.code !== 0) {
@@ -1011,7 +1024,7 @@ export default {
                             font-family: SourceHanSansCN-Regular, SourceHanSansCN;
                             font-weight: 400;
                             color: #FFFFFF;
-                            padding: 10px 0;
+                            padding: 10px 0 6px;
                         }
                     }
                      
