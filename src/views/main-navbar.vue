@@ -156,7 +156,7 @@ export default {
 </script>
 <style>
 .aui-navbar__header {
-  width: 320px;
+  width: 220px;
 }
 .aui-sidebar--fold .aui-navbar__brand, .aui-sidebar--fold .aui-navbar__header {
   width: 80px;
