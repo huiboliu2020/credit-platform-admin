@@ -127,7 +127,7 @@ export default {
       this.$router.push({ path:'/village360', query:{ searchVal:this.searchVal } });
     },
     toBack(){
-      this.$router.push({ path:'/Analysis'});
+      this.$router.push({ path:'/home'});
     },
     getByRegName() {
       this.$http.get(`${window.SITE_CONFIG.bigData}/api/economyscore/getByRegName?regName=${this.searchVal}`,{headers:{
