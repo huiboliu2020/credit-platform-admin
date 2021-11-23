@@ -10,16 +10,16 @@
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
       </el-form-item>
+      <span style="float: right; margin-top: 12px">单位：元</span>
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
       <el-table-column label="编制单位" header-align="center" align="center" width="150px" show-overflow-tooltip>
         <template slot-scope="scope">
-          <template v-if="scope.row.dim_id == 1">{{scope.row.province_name}}</template>
-          <template v-else-if="scope.row.dim_id == 3">{{scope.row.province_name + scope.row.city_name}}</template>
-          <template v-else-if="scope.row.dim_id == 7">{{scope.row.province_name + scope.row.city_name + scope.row.county_name}}</template>
-          <template v-else-if="scope.row.dim_id == 15">{{scope.row.province_name + scope.row.city_name + scope.row.county_name + scope.row.town_name}}
-          </template>
-          <template v-else>{{scope.row.province_name + scope.row.city_name + scope.row.county_name + scope.row.town_name + scope.row.village_name}}</template>
+          <template v-if="scope.row.dim_id >= 1">{{scope.row.province_name}}</template>
+          <template v-if="scope.row.dim_id >= 3">{{scope.row.city_name}}</template>
+          <template v-if="scope.row.dim_id >= 7">{{scope.row.county_name}}</template>
+          <template v-if="scope.row.dim_id >= 15">{{scope.row.town_name}}</template>
+          <template v-if="scope.row.dim_id >= 31">{{scope.row.village_name}}</template>
         </template>
       </el-table-column>
       <el-table-column label="流动资产合计" header-align="center" align="center">
