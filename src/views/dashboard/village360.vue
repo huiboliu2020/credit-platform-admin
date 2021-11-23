@@ -222,9 +222,9 @@ export default {
         num : 72
       },
       villageScore : {
-        color:[],
-        name:[],
-        value:[] 
+        color:[ [],[],[],[],[]],
+        name:['村人口发展指数', '村资金发展指数', '村资产发展指数', '村债务指标', '村经营收入发展指数'],
+        value:[0, 0, 0, 0, 0] 
       },
       
       centerList:[
