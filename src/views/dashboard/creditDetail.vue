@@ -103,9 +103,9 @@ export default {
         this.searchVal = this.$route.query.searchVal;
         this.getDetail();
     },
-    methods:{ 
+    methods:{
         getDetail() {
-            this.$http.get(`${window.SITE_CONFIG.xinNongYun}/cms/openApi/findByBusinessName?businessName=${this.searchVal}`).then(({ data: res }) => {
+            this.$http.get(`${window.SITE_CONFIG.xinNongYun}cms/openApi/findByBusinessName?businessName=${this.searchVal}`).then(({ data: res }) => {
                 if (res.code !== 0) {
                     return this.$message.error(res.msg)
                 }

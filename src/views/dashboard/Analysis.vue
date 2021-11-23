@@ -133,7 +133,7 @@ export default {
         toSearch () {
             this.$refs['ruleForm'].validate((valid) => {
                 if (valid) {
-                  
+
                   if(this.label == 1) this.$router.push({ path:'/creditDetail', query:{ searchVal:this.ruleForm.search } });
                   else  this.$router.push({ path:'/villageCollective', query:{ searchVal:this.ruleForm.search } });
                 } else {
@@ -150,7 +150,6 @@ export default {
               this.loading = false;
               this.list = res.result.records;
               this.options = this.list.filter(item => {
-                  console.log(333333,item.name,query)
                   // return item.name.indexOf(query) > -1 ;
                   return item.name ;
               });
@@ -168,7 +167,6 @@ export default {
               this.loading = false;
               let arr=[];
               for(let i=0;i<res.data.length;i++){
-                  console.log(res.data[i])
                   arr.push({name: res.data[i],value: res.data[i]})
               }
               this.list = arr;
