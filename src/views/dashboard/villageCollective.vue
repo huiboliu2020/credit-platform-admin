@@ -148,6 +148,7 @@ export default {
         this.$nextTick(()=>{
           this.$refs.radarList.init(this.radarList)
         });
+       
         // 村集体经济发展指数
         let newArr = [0, 0, 0, 0, 0] 
         newArr[0] = res.data.villageFarmerScore;	
@@ -155,9 +156,7 @@ export default {
         newArr[2] = res.data.villageAssetScore;	
         newArr[3] = res.data.villageLiabilitiesScore;	
         newArr[4] = res.data.villageIncomeScore;	
-        newArr.sort(function (a, b) {
-          return a-b;
-        });
+        
         newArr.forEach((val,ind) => {
           if(val<60){
             this.villageScore.color[ind]=[ {offset: 0, color: '#EE2121'}, {offset: 1, color: '#FFFFFF'}]
@@ -170,10 +169,7 @@ export default {
           }
         })
         this.villageScore.value = newArr
-        this.$nextTick(()=>{
-          this.$refs.villageScore.init(this.villageScore)
-        });
-       
+        this.$refs.villageScore.init(this.villageScore)
 
         // 村经济发展指数详情
         this.centerList[0].num = res.data.totalAssetScore;	
