@@ -95,6 +95,7 @@ export default {
     },
     methods: {
         selectChanged(value) {
+            this.ruleForm.search="";
             this.options = [];
             this.list = [];
             if(value == 1){
@@ -105,6 +106,9 @@ export default {
                 this.placeholder = "输入乡村名称"
                 this.rules.search[0].message = '请输入乡村名称';
             }
+            this.$nextTick(()=>{
+              this.$refs.ruleForm.clearValidate();
+            });
         },
 
         // 是否显示下拉框
