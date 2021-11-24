@@ -322,6 +322,12 @@ export default {
   created(){
     
   },
+  activated() {
+    this.searchVal = this.$route.query.searchVal;
+    this.getByRegName();
+    this.getHistoryByRegName('90');
+    this.$refs.piechart.drawPie(this.xinYongList)
+  },
   mounted() {
     this.searchVal = this.$route.query.searchVal;
     this.getByRegName();

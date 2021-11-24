@@ -99,6 +99,10 @@ export default {
         }
     },
     created(){},
+    activated() {
+      this.searchVal = this.$route.query.searchVal;
+      this.getDetail();
+    },
     mounted(){
         this.searchVal = this.$route.query.searchVal;
         this.getDetail();
