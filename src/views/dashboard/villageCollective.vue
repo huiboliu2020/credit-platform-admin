@@ -105,6 +105,11 @@ export default {
   created(){
     
   },
+  activated() {
+    this.searchVal = this.$route.query.searchVal;
+    this.getByRegName();
+    this.getHistoryByRegName('90');
+  },
   mounted: function () {
     this.searchVal = this.$route.query.searchVal;
     this.getByRegName();
