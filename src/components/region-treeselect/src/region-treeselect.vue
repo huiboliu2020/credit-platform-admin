@@ -86,6 +86,9 @@
       },
       // 向外层派发change事件
       emitChangeEvent(node) {
+        if (!node) {
+          return
+        }
         let regionId = node.regionid;
         let obj = {
           regionId,
