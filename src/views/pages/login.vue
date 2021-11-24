@@ -153,7 +153,7 @@ export default {
           localStorage.setItem('username', res.data.username)
           this.$store.state.user.id = res.data.userId
           this.$store.state.user.username = res.data.username
-          this.$router.replace({ name: 'home' })
+          this.$router.replace({ name: 'home' }).catch(() => {})
         }).catch(() => {})
       })
     }, 1000, { leading: true, trailing: false })
