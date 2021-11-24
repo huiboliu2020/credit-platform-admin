@@ -2,8 +2,9 @@
   <nav class="aui-navbar" :class="`aui-navbar--${$store.state.navbarLayoutType}`">
     <div class="aui-navbar__header">
       <h1 class="aui-navbar__brand" style="font-size:18px;" @click="$router.push({ name: 'home' })">
-        <a class="aui-navbar__brand-lg" href="javascript:;"><img style="width:10%;height:auto;margin-right:5px;" src="../assets/img/icon.png" alt="">{{ $t('brand.lg') }}</a>
-        <a class="aui-navbar__brand-mini" href="javascript:;">{{ $t('brand.mini') }}</a>
+        <a class="aui-navbar__brand-lg" href="javascript:;">{{ $t('brand.lg') }}</a>
+        <!-- <a class="aui-navbar__brand-mini" href="javascript:;">{{ $t('brand.mini') }}</a> -->
+        <a class="aui-navbar__brand-mini" href="javascript:;"><img style="width:24px;height:auto;margin-left:-10px;" src="../assets/img/icon.png" alt=""></a>
       </h1>
     </div>
     <div class="aui-navbar__body">
