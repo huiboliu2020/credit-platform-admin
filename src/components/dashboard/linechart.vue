@@ -46,12 +46,28 @@
                 }
                 },
                 xAxis: {
-                type: 'category',
-                boundaryGap: false,
-                data: that.data.xName
+                    type: 'category',
+                    boundaryGap: false,
+                    data: that.data.xName
                 },
                 yAxis: {
-                type: 'value'
+                    type: 'value',
+                    axisLine: { // 坐标轴刻度相关设置。
+                        show: true ,
+                        alignWithLabel: false ,// 类目轴中在 boundaryGap 为 true 的时候有效，可以保证刻度线和标签对齐。
+                        interval: 'auto' , // 坐标轴刻度的显示间隔，在类目轴中有效。默认同 axisLabel.interval 一样。
+                        inside: true , // 坐标轴刻度是否朝内，默认朝外。
+                        length: 5 , // 坐标轴刻度的长度。
+                        lineStyle: { // 刻度线的样式设置。
+                            color: "#666", // 刻度线的颜色，默认取 axisTick.lineStyle.color。
+                            width: 1 ,
+                            type: 'solid' , // (实线：'solid'，虚线：'dashed'，星罗棋布的：'dotted')
+                            opacity: 1
+                        } 
+                    },
+                     axisTick:{
+                        show:true // 刻度
+                    }
                 },
                 series: [
                 {
