@@ -100,23 +100,10 @@ export default {
         })
       }
     }
-
-    // 未读通知数
-    this.getUnReadCount()
   },
   methods: {
     myNoticeRouter () {
       this.$router.replace('notice-notice-user')
-    },
-    getUnReadCount () {
-      this.$http.get(`/sys/notice/mynotice/unread`).then(({ data: res }) => {
-        if (res.code !== 0) {
-          return this.$message.error(res.msg)
-        }
-        if (res.data > 0) {
-          this.messageTip = true
-        }
-      }).catch(() => {})
     },
     // 全屏
     fullscreenHandle () {
