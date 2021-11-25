@@ -5,7 +5,7 @@
         <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
       </el-form-item>
       <el-form-item>
-        <el-date-picker v-model="dataForm.statMonths" value-format="yyyyMM" type="month" placeholder="请选择日期"/>
+        <el-date-picker v-model="dataForm.statMonths" value-format="yyyyMM" type="month" :editable="false" :clearable="false" placeholder="请选择日期"/>
       </el-form-item>
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
