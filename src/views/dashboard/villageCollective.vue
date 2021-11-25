@@ -41,7 +41,7 @@
         <div class="titleCon1">
           <div class="title">村集体经济发展指数变化趋势</div>
           <ul class="dateList">
-            <li :class="{'active':isActive==index}" v-for="(item,index) in dateList" @click="getListByDate(index,item.val)"> {{item.name}}</li>
+            <li :class="{'active':isActive==index}" v-for="(item,index) in dateList" :key="index" @click="getListByDate(index,item.val)"> {{item.name}}</li>
           </ul>
           <linechart style="width:100%;height:450px;" :data="regNameList"></linechart>
         </div>
@@ -96,6 +96,8 @@ export default {
       ],
       regNameList:{
         smooth:false,
+        max: '100',
+        min: '0',
         bgColor:['rgba(147, 169, 255, 1)','rgba(255, 255, 255, 0.24)','#2953EF'],
         xName:[],
         yValue:[]
@@ -109,12 +111,20 @@ export default {
     this.searchVal = this.$route.query.searchVal;
     this.getByRegName();
     this.getHistoryByRegName('90');
+    this.regNameList={
+          smooth:false,
+          max: '100',
+          min: '0',
+          bgColor:['rgba(147, 169, 255, 1)','rgba(255, 255, 255, 0.24)','#2953EF'],
+          xName:[],
+          yValue:[]
+        }
   },
   mounted: function () {
-    this.searchVal = this.$route.query.searchVal;
-    this.getByRegName();
+    // this.searchVal = this.$route.query.searchVal;
+    // this.getByRegName();
    
-    this.getHistoryByRegName('90');
+    // this.getHistoryByRegName('90');
   },
   methods: {
     // 村集体经济发展指数变化趋势
@@ -122,6 +132,8 @@ export default {
       this.isActive = index;
       this.regNameList={
           smooth:false,
+          max: '100',
+          min: '0',
           bgColor:['rgba(147, 169, 255, 1)','rgba(255, 255, 255, 0.24)','#2953EF'],
           xName:[],
           yValue:[]
@@ -208,7 +220,9 @@ export default {
           return this.$message.error(res.msg)
         }
         res.data.reverse().forEach(val => {
-          this.regNameList.xName.push(val.statDate)
+          var a= val.statDate.substr(4,4);
+          var newStr = a.slice(0,2)+'.'+a.slice(2) 
+          this.regNameList.xName.push(newStr)
           this.regNameList.yValue.push(val.villageTotalScore)
         })
         

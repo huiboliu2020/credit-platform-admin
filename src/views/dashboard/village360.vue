@@ -251,6 +251,8 @@ export default {
       // 村集体信用指数详细变化
       regNameList:{
         smooth:false,
+        max: '100',
+        min: '0',
         bgColor:['rgba(147, 169, 255, 1)','rgba(255, 255, 255, 0.24)','#2953EF'],
         xName:[],
         yValue:[]
@@ -313,8 +315,10 @@ export default {
       // 村民信用评价变化曲线
       xinYongPingJiaList:{
         smooth: true,
+        max:'1',
+        min:'0',
         bgColor:['rgba(255, 0, 0, 1)','rgba(255, 255, 255, 0.24)','#FF0000'],
-        xName: ['20210811', '20210812', '20210813', '20210814', '20210815', '20210816', '20210817'],
+        xName: ['08.11', '08.12', '08.13', '08.14', '08.15', '08.16', '08.17'],
         yValue:[0.1, 0.32, 0.9, 0.4, 0.12, 0.30, 0.2]
       }
     }
@@ -329,10 +333,10 @@ export default {
     this.$refs.piechart.drawPie(this.xinYongList)
   },
   mounted() {
-    this.searchVal = this.$route.query.searchVal;
-    this.getByRegName();
-    this.getHistoryByRegName('90');
-    this.$refs.piechart.drawPie(this.xinYongList)
+    // this.searchVal = this.$route.query.searchVal;
+    // this.getByRegName();
+    // this.getHistoryByRegName('90');
+    // this.$refs.piechart.drawPie(this.xinYongList)
   },
  methods: {
     to360(){
@@ -421,7 +425,9 @@ export default {
           return this.$message.error(res.msg)
         }
         res.data.reverse().forEach(val => {
-          this.regNameList.xName.push(val.statDate)
+          var a= val.statDate.substr(4,4);
+          var newStr = a.slice(0,2)+'.'+a.slice(2) 
+          this.regNameList.xName.push(newStr)
           this.regNameList.yValue.push(val.villageTotalScore)
         })
         

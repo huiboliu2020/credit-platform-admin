@@ -74,7 +74,9 @@ export default {
             },
             axisTick:{
                 show:true // 刻度
-            }
+            },
+            min: '0',
+            max: '100'
           },
           series: [
             {

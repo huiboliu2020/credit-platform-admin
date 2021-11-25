@@ -65,9 +65,11 @@
                             opacity: 1
                         } 
                     },
-                     axisTick:{
+                    axisTick:{
                         show:true // 刻度
-                    }
+                    },
+                    min:  that.data.min,
+                    max:  that.data.max
                 },
                 series: [
                 {
