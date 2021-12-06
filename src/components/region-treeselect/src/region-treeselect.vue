@@ -13,7 +13,7 @@
       }
     }
   -->
-  <treeselect :placeholder="placeholder" :clearable="clearable" :normalizer="normalizer" :options="options"
+  <treeselect :placeholder="placeholder" :clearable="clearable" :normalizer="normalizer" :options="options" :disabled="disabled"
               :load-options="loadOptions" @select="onSelect" @input="onInput" :value="value" :class="classes"/>
 </template>
 
@@ -22,49 +22,72 @@
   import '@riophae/vue-treeselect/dist/vue-treeselect.css'
 
   export default {
-    name: "RegionTreeselect",
+    name: 'RegionTreeselect',
     components: {Treeselect},
     data() {
       return {
         options: [], // 下拉列表有数据
-        placeholder: '请选择行政区划',
         selectedNode: null // 当前选中的节点
       }
     },
     props: {
+      placeholder: {
+        type: String,
+        default: '请选择行政区划'
+      },
+      initRegionId: String, // 初始顶层区划ID
+      disabled: Boolean, // 是否可用
       clearable: Boolean, // 是否可清空
+      valueClearable: Boolean, // 当清空下拉列表时，是否返回null值。true返回null，false返回当前树最高节点值
       value: String, // 当前选中值
-      size: String  // 尺寸：small（小）
+      size: String,  // 尺寸：small（小）
+      level: { // 区域最大可展开层级：1-省，2-市，3-县/区,4-镇，5-村
+        type: Number,
+        default: 5
+      }
     },
     computed: {
       // 控件尺寸大小
       classes() {
-        return this.size == 'small' ? 'small_treeselect' : '';
+        return this.size == 'small' ? 'small_treeselect' : ''
       }
     },
     created() {
-      this.initSelectTree();
+      this.initSelectTree()
     },
     methods: {
       normalizer(node) {
-        return {
+        let obj = {
           id: node.regionid,
           label: node.regname,
-          children: node.children && node.children.length > 0 ? node.children : node.hashchildarea == 1 ? "" : null
-        };
+          children: node.children && node.children.length > 0 ? node.children : node.hashchildarea == 1 ? '' : null
+        }
+
+        // 处理展示层级
+        if (obj.id) {
+          let l1 = this.level == 1 && obj.id.length == 2;
+          let l2 = this.level == 2 && obj.id.length == 4;
+          let l3 = this.level == 3 && obj.id.length == 6;
+          let l4 = this.level == 4 && obj.id.length == 9;
+          if(l1 || l2 || l3 || l4) {
+            obj.children = '';
+          }
+        }
+
+        return obj
       },
       loadOptions({action, parentNode, callback}) {
         if (action === 'LOAD_CHILDREN_OPTIONS') {
-          let url = '/regions/busregions/regionid?regionid=' + parentNode.regionid;
+          let url = '/regions/busregions/regionid?regionid=' + parentNode.regionid
           this.$http.get(url).then(({data: res}) => {
             if (res.code !== 0) {
               return this.$message.error(res.msg)
             }
             if (res.data.length === 0) {
-              parentNode.children = [];
-              this.$message.warning(`此节点没有子节点！`);
+              parentNode.children = []
+              this.$message.warning(`此节点没有子节点！`)
             } else {
-              parentNode.children = res.data;
+              parentNode.children = res.data
             }
             callback()
           })
@@ -72,16 +95,16 @@
       },
       // 选择某一节点触发，保存最后选择的节点
       onSelect(node) {
-        this.selectedNode = node;
+        this.selectedNode = node
       },
       // 列表值发生变化时触发
       onInput(value) {
-        if(value) {
-          this.emitChangeEvent(this.selectedNode);
+        if (value) {
+          this.emitChangeEvent(this.selectedNode)
           this.$emit('input', value)
         } else {
-          this.emitChangeEvent(this.options[0]);
-          this.$emit('input', localStorage.userRegionId)
+          this.emitChangeEvent(this.options[0])
+          this.$emit('input', this.valueClearable ? null : (this.initRegionId || localStorage.userRegionId))
         }
       },
       // 向外层派发change事件
@@ -89,25 +112,25 @@
         if (!node) {
           return
         }
-        let regionId = node.regionid;
+        let regionId = node.regionid
         let obj = {
           regionId,
           regionName: node.regname,
           hasChildren: node.hashchildarea == 0
         }
-        console.log('区域下拉列表', obj);
-        this.$emit('change', obj);
+        console.log('区域下拉列表', obj)
+        this.$emit('change', obj)
       },
       // 初始化根节点
       initSelectTree: function () {
-        let url = `/regions/busregions/regionid?regionid=${localStorage.userRegionId}&firstInto=1`;
+        let url = `/regions/busregions/regionid?regionid=${this.initRegionId || localStorage.userRegionId}&firstInto=1`
         this.$http.get(url).then(({data: res}) => {
           if (res.code !== 0) {
-            return this.$message.error(res.msg);
+            return this.$message.error(res.msg)
           }
-          this.options = res.data;
-          this.emitChangeEvent(this.options[0]);
-        });
+          this.options = res.data
+          this.emitChangeEvent(this.options[0])
+        })
       },
     }
   }
