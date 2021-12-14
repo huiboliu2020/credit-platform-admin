@@ -149,6 +149,10 @@
     .vue-treeselect__single-value {
       line-height: 39px;
     }
+
+    .vue-treeselect__x-container {
+      padding-right: 8px;
+    }
   }
 
   .el-form-item--medium /deep/, .medium_treeselect /deep/ {

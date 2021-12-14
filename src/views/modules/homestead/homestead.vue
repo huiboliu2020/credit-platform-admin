@@ -3,7 +3,7 @@
   <el-card shadow="never" class="aui-card--fill">
     <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
       <el-form-item style="width: 240px">
-        <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
+        <region-treeselect v-model="dataForm.regionId" placeholder="地区" clearable/>
       </el-form-item>
       <el-form-item>
         <el-input v-model="dataForm.homesteadCode" placeholder="宅基地代码" clearable/>
