@@ -49,7 +49,7 @@
     computed: {
       // 控件尺寸大小
       classes() {
-        return this.size == 'small' ? 'small_treeselect' : ''
+        return this.size == 'small' ? 'small_treeselect' : this.size == 'medium' ? 'medium_treeselect' : 'large_treeselect'
       }
     },
     created() {
@@ -69,7 +69,7 @@
           let l2 = this.level == 2 && obj.id.length == 4;
           let l3 = this.level == 3 && obj.id.length == 6;
           let l4 = this.level == 4 && obj.id.length == 9;
-          if(l1 || l2 || l3 || l4) {
+          if (l1 || l2 || l3 || l4) {
             obj.children = '';
           }
         }
@@ -135,3 +135,49 @@
     }
   }
 </script>
+<style scoped lang="scss">
+
+  /deep/
+  .vue-treeselect__control {
+    display: block;
+    height: 40px;
+
+    .vue-treeselect__input-container {
+      height: 40px;
+    }
+
+    .vue-treeselect__single-value {
+      line-height: 39px;
+    }
+  }
+
+  .el-form-item--medium /deep/, .medium_treeselect /deep/ {
+    .vue-treeselect__control {
+      display: block;
+      height: 36px;
+    }
+
+    .vue-treeselect__input-container {
+      height: 36px;
+    }
+
+    .vue-treeselect__placeholder, .vue-treeselect__single-value {
+      line-height: 35px;
+    }
+  }
+
+  .small_treeselect /deep/ {
+    .vue-treeselect__control {
+      display: block;
+      height: 32px;
+    }
+
+    .vue-treeselect__input-container {
+      height: 32px;
+    }
+
+    .vue-treeselect__placeholder, .vue-treeselect__single-value {
+      line-height: 31px;
+    }
+  }
+</style>

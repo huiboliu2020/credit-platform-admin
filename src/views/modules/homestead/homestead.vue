@@ -15,10 +15,10 @@
         <ren-select placeholder="宅基地取得方式" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="是否发证" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="是否发证" dict-type="resource_class" v-model="dataForm.resourceClass" clearable style="width: 130px"/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="数据来源" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="数据来源" dict-type="resource_class" v-model="dataForm.resourceClass" clearable style="width: 130px"/>
       </el-form-item>
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
