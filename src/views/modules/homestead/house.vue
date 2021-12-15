@@ -1,63 +1,63 @@
 <!-- 房屋信息 -->
 <template>
   <el-card shadow="never" class="aui-card--fill">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
-      <el-form-item style="width: 240px">
-        <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
+    <el-form :inline="true" :model="dataForm" size="medium" @keyup.enter.native="getDataList()">
+      <el-form-item style="width: 207px">
+        <region-treeselect v-model="dataForm.regionId" placeholder="地区" size="medium"/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.homesteadCode" placeholder="宅基地代码" clearable/>
+        <el-input v-model="dataForm.zjddm" placeholder="宅基地代码" clearable/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.houseCode" placeholder="农民房屋代码" clearable/>
+        <el-input v-model="dataForm.nmfwdm" placeholder="农民房屋代码" clearable/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.houseCode" placeholder="不动产单元号" clearable/>
+        <el-input v-model="dataForm.bdcdyh" placeholder="不动产单元号" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="户型" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="户型" dict-type="homestead_hx" v-model="dataForm.hx" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="户型结构" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="户型结构" dict-type="homestead_hxjg" v-model="dataForm.hxjg" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="房屋结构" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="房屋结构" dict-type="homestead_fwjg" v-model="dataForm.fwjg" clearable/>
       </el-form-item>
       <el-form-item>
         <ren-select placeholder="房屋用途" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="房屋类型" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="房屋类型" dict-type="homestead_fwlx" v-model="dataForm.fwlx" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="房屋性质" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="房屋性质" dict-type="homestead_fwxz" v-model="dataForm.fwxz" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="数据来源" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="数据来源" dict-type="homestead_sjly" v-model="dataForm.sjly" clearable/>
       </el-form-item>
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
       </el-form-item>
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
-      <el-table-column prop="village_name" label="宅基地代码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_class_desc" label="农民房屋代码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_type_desc" label="不动产单元号" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="resource_village_seq_code" label="农民房屋面积（㎡）" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_name" label="自然幢号" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="total_area2" label="幢号" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area2" label="坐落" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="户型" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="户型结构" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="房屋结构" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="房屋用途" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="房基占地面积（㎡）" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="建筑面积（㎡）" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="是否纠纷" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="是否查封" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="房屋类型" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="房屋性质" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="数据来源" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="220px"/>
+      <el-table-column prop="nmfwdm" label="农民房屋代码" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="nmfwmj" label="农民房屋面积（㎡）" header-align="center" align="center" width="160px"/>
+      <el-table-column prop="zrzh" label="自然幢号" header-align="center" align="center"/>
+      <el-table-column prop="nmfwzh" label="幢号" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="zl" label="坐落" header-align="center" align="center" width="120px" show-tooltip-when-overflow/>
+      <el-table-column prop="hx_desc" label="户型" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="hxjg_desc" label="户型结构" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="fwjg_desc" label="房屋结构" header-align="center" align="center" width="160px"/>
+      <el-table-column prop="fwyt_desc" label="房屋用途" header-align="center" align="center" width="140px"/>
+      <el-table-column prop="fjzdmj" label="房基占地面积（㎡）" header-align="center" align="center" width="150px"/>
+      <el-table-column prop="jzmj" label="建筑面积（㎡）" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="sfjf_desc" label="是否纠纷" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="sfcf_desc" label="是否查封" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="fwlx_desc" label="房屋类型" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="fwxz_desc" label="房屋性质" header-align="center" align="center" width="160px"/>
+      <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px" show-tooltip-when-overflow/>
     </el-table>
     <el-pagination
             :current-page="page"
@@ -79,14 +79,20 @@
     data () {
       return {
         mixinViewModuleOptions: {
-          getDataListURL: 'business/resourcePage',
+          getDataListURL: 'business/homesteadHousePage',
           getDataListIsPage: true,
         },
         dataForm: {
           regionId: localStorage.userRegionId,
-          resourceClass: '', // 资源种类
-          homesteadCode: '', // 宅基地代码
-          houseCode: '', // 农民房屋代码
+          zjddm: '', // 宅基地代码
+          nmfwdm: '', // 农民房屋代码
+          bdcdyh: '', // 不动产单元号
+          hx: '', // 户型
+          hxjg: '', // 户型结构
+          fwjg: '', // 房屋结构
+          fwlx: '', // 房屋类型
+          fwxz: '', // 房屋性质
+          sjly: '', // 数据来源
         }
       }
     },

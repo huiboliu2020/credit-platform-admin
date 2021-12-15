@@ -3,38 +3,38 @@
   <el-card shadow="never" class="aui-card--fill">
     <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
       <el-form-item style="width: 240px">
-        <region-treeselect v-model="dataForm.regionId" placeholder="地区" clearable/>
+        <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.homesteadCode" placeholder="宅基地代码" clearable/>
+        <el-input v-model="dataForm.zjddm" placeholder="宅基地代码" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="是否超占" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="是否超占" dict-type="yes_no" v-model="dataForm.sfcz" clearable style="width: 120px"/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="宅基地取得方式" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="宅基地取得方式" dict-type="homestead_zjdqdfs" v-model="dataForm.zjdqdfs" clearable style="width: 160px"/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="是否发证" dict-type="resource_class" v-model="dataForm.resourceClass" clearable style="width: 130px"/>
+        <ren-select placeholder="是否发证" dict-type="yes_no" v-model="dataForm.sffz" clearable style="width: 120px"/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="数据来源" dict-type="resource_class" v-model="dataForm.resourceClass" clearable style="width: 130px"/>
+        <ren-select placeholder="数据来源" dict-type="homestead_sjly" v-model="dataForm.sjly" clearable/>
       </el-form-item>
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
       </el-form-item>
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
-      <el-table-column prop="village_name" label="宅基地代码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_class_desc" label="宅基地批准面积（㎡）" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_type_desc" label="是否超占" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="resource_village_seq_code" label="超占面积（㎡）" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_name" label="宅基地取得方式" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="total_area2" label="宅基地取得时间" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area2" label="是否发证" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="证书号" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="发证单位" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="数据来源" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="220px"/>
+      <el-table-column prop="zjdpzmj" label="宅基地批准面积（㎡）" header-align="center" align="center" width="170px"/>
+      <el-table-column prop="sfcz_desc" label="是否超占" header-align="center" align="center"/>
+      <el-table-column prop="czmj" label="超占面积（㎡）" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="zjdqdfs_desc" label="宅基地取得方式" header-align="center" align="center" width="160px"/>
+      <el-table-column prop="zjdqdsj" label="宅基地取得时间" header-align="center" align="center" width="160px"/>
+      <el-table-column prop="sffz_desc" label="是否发证" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="zsh" label="证书号" header-align="center" align="center" width="100px"/>
+      <el-table-column prop="fzdw" label="发证单位" header-align="center" align="center" width="150px"/>
+      <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px" show-tooltip-when-overflow/>
     </el-table>
     <el-pagination
             :current-page="page"
@@ -56,13 +56,16 @@
     data () {
       return {
         mixinViewModuleOptions: {
-          getDataListURL: 'business/resourcePage',
+          getDataListURL: 'business/homesteadPage',
           getDataListIsPage: true,
         },
         dataForm: {
           regionId: localStorage.userRegionId,
-          resourceClass: '', // 资源种类
-          homesteadCode: '', // 宅基地代码
+          zjddm: '', // 宅基地代码
+          sfcz: '', // 是否超占
+          zjdqdfs: '', // 宅基地取得方式
+          sffz: '', // 是否发证
+          sjly: '', // 数据来源
         }
       }
     },
