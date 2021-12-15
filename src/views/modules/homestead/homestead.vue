@@ -24,7 +24,7 @@
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
       </el-form-item>
     </el-form>
-    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
+    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle">
       <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="220px"/>
       <el-table-column prop="zjdpzmj" label="宅基地批准面积（㎡）" header-align="center" align="center" width="170px"/>
       <el-table-column prop="sfcz_desc" label="是否超占" header-align="center" align="center"/>

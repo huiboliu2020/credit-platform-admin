@@ -24,7 +24,7 @@
         <ren-select placeholder="房屋结构" dict-type="homestead_fwjg" v-model="dataForm.fwjg" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="房屋用途" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="房屋用途" dict-type="homestead_fwyt" v-model="dataForm.fwyt" clearable/>
       </el-form-item>
       <el-form-item>
         <ren-select placeholder="房屋类型" dict-type="homestead_fwlx" v-model="dataForm.fwlx" clearable/>
@@ -39,7 +39,7 @@
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
       </el-form-item>
     </el-form>
-    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
+    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle">
       <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="220px"/>
       <el-table-column prop="nmfwdm" label="农民房屋代码" header-align="center" align="center" width="120px"/>
       <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="120px"/>
@@ -90,6 +90,7 @@
           hx: '', // 户型
           hxjg: '', // 户型结构
           fwjg: '', // 房屋结构
+          fwyt: '', // 房屋用途
           fwlx: '', // 房屋类型
           fwxz: '', // 房屋性质
           sjly: '', // 数据来源
