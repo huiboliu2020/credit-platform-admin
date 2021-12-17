@@ -2,41 +2,41 @@
 <template>
   <el-card shadow="never" class="aui-card--fill">
     <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
-      <el-form-item style="width: 240px">
+      <el-form-item style="width: 220px">
         <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.homesteadCode" placeholder="使用权人代码" clearable/>
+        <el-input v-model="dataForm.shyqrdm" placeholder="使用权人代码" clearable/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.houseCode" placeholder="宅基地代码" clearable/>
+        <el-input v-model="dataForm.zjddm" placeholder="宅基地代码" clearable/>
       </el-form-item>
-      <el-form-item>
-        <el-input v-model="dataForm.houseCode" placeholder="农民房屋代码" clearable/>
+      <el-form-item style="width: 160px">
+        <el-input v-model="dataForm.nmfwdm" placeholder="农民房屋代码" clearable/>
       </el-form-item>
-      <el-form-item>
-        <ren-select placeholder="证件类型" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+      <el-form-item style="width: 160px">
+        <ren-select placeholder="证件类型" dict-type="homestead_cardtype" v-model="dataForm.shyqrdbzjlx" clearable/>
       </el-form-item>
-      <el-form-item>
-        <ren-select placeholder="权利人类型" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+      <el-form-item style="width: 160px">
+        <ren-select placeholder="权利人类型" dict-type="homestead_qlrlx" v-model="dataForm.qlrlx" clearable/>
       </el-form-item>
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
       </el-form-item>
     </el-form>
-    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
-      <el-table-column prop="village_name" label="使用权人代码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_class_desc" label="不动产单元号" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_type_desc" label="宅基地代码" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="resource_village_seq_code" label="农民房屋代码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_name" label="权利人名称" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="total_area2" label="不动产权证号" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area2" label="证件类型" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="证件号" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="发证机关" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="权利人类型" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="是否农村集体经济组织成员" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="户口类型" header-align="center" align="center"></el-table-column>
+    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle">
+      <el-table-column prop="shyqrdm" label="使用权人代码" header-align="center" align="center" width="250px"/>
+      <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="210px"/>
+      <el-table-column prop="nmfwdm" label="农民房屋代码" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="shyqrdbxm" label="权利人名称" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="bdcqzh" label="不动产权证号" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="shyqrdbzjlx_desc" label="证件类型" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="shyqrdbzjhm" label="证件号" header-align="center" align="center" width="170px"/>
+      <el-table-column prop="fzjg" label="发证机关" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="qlrlx_desc" label="权利人类型" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="sfbncjtjjzzcy_desc" label="是否农村集体经济组织成员" header-align="center" align="center" width="190px"/>
+      <el-table-column prop="hklx_desc" label="户口类型" header-align="center" align="center" width="120px"/>
     </el-table>
     <el-pagination
             :current-page="page"
@@ -58,14 +58,16 @@
     data () {
       return {
         mixinViewModuleOptions: {
-          getDataListURL: 'business/resourcePage',
+          getDataListURL: 'business/homesteadHolderPage',
           getDataListIsPage: true,
         },
         dataForm: {
           regionId: localStorage.userRegionId,
-          resourceClass: '', // 资源种类
-          homesteadCode: '', // 宅基地代码
-          houseCode: '', // 农民房屋代码
+          shyqrdm: '', // 使用权人代码
+          zjddm: '', // 宅基地代码
+          nmfwdm: '', // 农民房屋代码
+          shyqrdbzjlx: '', // 证件类型
+          qlrlx: '', // 权利人类型
         }
       }
     },

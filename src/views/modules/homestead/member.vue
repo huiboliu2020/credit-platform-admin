@@ -6,33 +6,33 @@
         <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.homesteadCode" placeholder="农户代码" clearable/>
+        <el-input v-model="dataForm.nhdm" placeholder="农户代码" clearable/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.houseCode" placeholder="姓名" clearable/>
+        <el-input v-model="dataForm.xm" placeholder="姓名" clearable/>
       </el-form-item>
       <el-form-item>
-        <el-input v-model="dataForm.houseCode" placeholder="户主证件号码" clearable/>
+        <el-input v-model="dataForm.zjhm" placeholder="户主证件号码" clearable/>
       </el-form-item>
       <el-form-item>
-        <ren-select placeholder="是否集体经济组织成员" dict-type="resource_class" v-model="dataForm.resourceClass" clearable/>
+        <ren-select placeholder="是否集体经济组织成员" dict-type="yes_no" v-model="dataForm.sfbjtjjzzcy" clearable/>
       </el-form-item>
       <el-form-item>
         <el-button @click="getDataList()">{{ $t('query') }}</el-button>
       </el-form-item>
     </el-form>
-    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" style="width: 100%;">
-      <el-table-column prop="village_name" label="农户代码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_class_desc" label="姓名" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_intent_type_desc" label="证件类型" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="resource_village_seq_code" label="证件号码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="resource_name" label="性别" header-align="center" align="center" width="190px"/>
-      <el-table-column prop="total_area2" label="与户主关系" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area2" label="户口类型" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="联系电话" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="婚姻状况" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="是否本集体经济组织成员" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="idle_area_ratio" label="数据来源" header-align="center" align="center"></el-table-column>
+    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle">
+      <el-table-column prop="nhdm" label="农户代码" header-align="center" align="center" width="210px"/>
+      <el-table-column prop="xm" label="姓名" header-align="center" align="center" width="100px" show-tooltip-when-overflow/>
+      <el-table-column prop="zjlx_desc" label="证件类型" header-align="center" align="center" width="90px"/>
+      <el-table-column prop="zjhm" label="证件号码" header-align="center" align="center" width="180px"/>
+      <el-table-column prop="xb_desc" label="性别" header-align="center" align="center"/>
+      <el-table-column prop="yhzgx_desc" label="与户主关系" header-align="center" align="center" width="100px" show-tooltip-when-overflow/>
+      <el-table-column prop="hklx_desc" label="户口类型" header-align="center" align="center" width="100px"/>
+      <el-table-column prop="lxdh" label="联系电话" header-align="center" align="center" width="110px"/>
+      <el-table-column prop="hyzk_desc" label="婚姻状况" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="sfbjtjjzzcy_desc" label="是否本集体经济组织成员" header-align="center" align="center" width="180px"/>
+      <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px" show-tooltip-when-overflow/>
     </el-table>
     <el-pagination
             :current-page="page"
@@ -54,14 +54,15 @@
     data () {
       return {
         mixinViewModuleOptions: {
-          getDataListURL: 'business/resourcePage',
+          getDataListURL: 'business/homesteadMemberPage',
           getDataListIsPage: true,
         },
         dataForm: {
           regionId: localStorage.userRegionId,
-          resourceClass: '', // 资源种类
-          homesteadCode: '', // 宅基地代码
-          houseCode: '', // 农民房屋代码
+          nhdm: '', // 农户代码
+          xm: '', // 姓名
+          zjhm: '', // 证件号码
+          sfbjtjjzzcy: '', // 是否本集体经济组织成员
         }
       }
     },
