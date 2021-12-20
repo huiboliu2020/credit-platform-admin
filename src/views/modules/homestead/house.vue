@@ -41,11 +41,11 @@
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle">
       <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="220px"/>
-      <el-table-column prop="nmfwdm" label="农民房屋代码" header-align="center" align="center" width="120px"/>
-      <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="nmfwdm" label="农民房屋代码" header-align="center" align="center" width="160px"/>
+      <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="150px"/>
       <el-table-column prop="nmfwmj" label="农民房屋面积（㎡）" header-align="center" align="center" width="160px"/>
-      <el-table-column prop="zrzh" label="自然幢号" header-align="center" align="center"/>
-      <el-table-column prop="nmfwzh" label="幢号" header-align="center" align="center"></el-table-column>
+      <el-table-column prop="zrzh" label="自然幢号" header-align="center" align="center" width="140px"/>
+      <el-table-column prop="nmfwzh" label="幢号" header-align="center" align="center" width="150px"/>
       <el-table-column prop="zl" label="坐落" header-align="center" align="center" width="120px" show-tooltip-when-overflow/>
       <el-table-column prop="hx_desc" label="户型" header-align="center" align="center"></el-table-column>
       <el-table-column prop="hxjg_desc" label="户型结构" header-align="center" align="center"></el-table-column>
