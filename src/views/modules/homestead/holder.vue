@@ -25,10 +25,10 @@
       </el-form-item>
     </el-form>
     <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle">
-      <el-table-column prop="shyqrdm" label="使用权人代码" header-align="center" align="center" width="250px"/>
-      <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="120px"/>
-      <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="210px"/>
-      <el-table-column prop="nmfwdm" label="农民房屋代码" header-align="center" align="center" width="120px"/>
+      <el-table-column prop="shyqrdm" label="使用权人代码" header-align="center" align="center" width="160px"/>
+      <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="150px"/>
+      <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="130px"/>
+      <el-table-column prop="nmfwdm" label="农民房屋代码" header-align="center" align="center" width="160px"/>
       <el-table-column prop="shyqrdbxm" label="权利人名称" header-align="center" align="center" width="120px"/>
       <el-table-column prop="bdcqzh" label="不动产权证号" header-align="center" align="center" width="120px"/>
       <el-table-column prop="shyqrdbzjlx_desc" label="证件类型" header-align="center" align="center" width="120px"/>
