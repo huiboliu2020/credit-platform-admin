@@ -1,57 +1,53 @@
 <!-- 农户信息 -->
 <template>
   <el-card shadow="never" class="aui-card--fill">
-    <el-form :inline="true" :model="dataForm" size="medium" @keyup.enter.native="getDataList()">
-      <el-form-item style="width: 207px">
-        <region-treeselect v-model="dataForm.regionId" placeholder="地区" size="medium"/>
-      </el-form-item>
-      <el-form-item>
-        <el-input v-model="dataForm.nhdm" placeholder="农户代码" clearable/>
-      </el-form-item>
-      <el-form-item>
-        <el-input v-model="dataForm.hzxm" placeholder="户主姓名" clearable/>
-      </el-form-item>
-      <el-form-item>
-        <ren-select placeholder="户主证件类型" dict-type="homestead_cardtype" v-model="dataForm.hzzjlx" clearable/>
-      </el-form-item>
-      <el-form-item>
-        <el-input v-model="dataForm.hzzjhm" placeholder="户主证件号码" clearable/>
-      </el-form-item>
-      <el-form-item>
-        <ren-select placeholder="是否五保户" dict-type="yes_no" v-model="dataForm.sfwbh" clearable/>
-      </el-form-item>
-      <el-form-item>
-        <ren-select placeholder="是否贫困户" dict-type="yes_no" v-model="dataForm.sfpkh" clearable/>
-      </el-form-item>
-      <el-form-item>
-        <ren-select placeholder="数据来源" dict-type="homestead_sjly" v-model="dataForm.sjly" clearable/>
-      </el-form-item>
-      <el-form-item>
-        <el-button @click="getDataList()">{{ $t('query') }}</el-button>
-      </el-form-item>
-    </el-form>
-    <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle">
-      <el-table-column prop="ysdm" label="要素代码" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="suyqrdm" label="所有权人代码" header-align="center" align="center" width="180px"/>
-      <el-table-column prop="nhdm" label="农户代码" header-align="center" align="center" width="210px"/>
-      <el-table-column prop="hzxm" label="户主姓名" header-align="center" align="center"></el-table-column>
-      <el-table-column prop="hzzjlx_desc" label="户主证件类型" header-align="center" align="center" width="120px"/>
-      <el-table-column prop="hzzjhm" label="户主证件号码" header-align="center" align="center" width="170px"/>
-      <el-table-column prop="txdz" label="通讯地址" header-align="center" align="center" width="160px" show-tooltip-when-overflow/>
-      <el-table-column prop="hncysl" label="户内成员数量" header-align="center" align="center" width="110px"/>
-      <el-table-column prop="sfwbh_desc" label="是否五保户" header-align="center" align="center" width="100px"/>
-      <el-table-column prop="sfpkh_desc" label="是否贫困户" header-align="center" align="center" width="100px"/>
-      <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px" show-tooltip-when-overflow/>
-    </el-table>
-    <el-pagination
-            :current-page="page"
-            :page-sizes="[10, 20, 50, 100]"
-            :page-size="limit"
-            :total="total"
-            layout="total, sizes, prev, pager, next, jumper"
-            @size-change="pageSizeChangeHandle"
-            @current-change="pageCurrentChange">
-    </el-pagination>
+    <div ref="onlineContainer">
+      <el-form :inline="true" :model="dataForm" size="medium" @keyup.enter.native="getDataList()">
+        <el-form-item style="width: 207px">
+          <region-treeselect v-model="dataForm.regionId" placeholder="地区" size="medium"/>
+        </el-form-item>
+        <el-form-item>
+          <el-input v-model="dataForm.nhdm" placeholder="农户代码" clearable/>
+        </el-form-item>
+        <el-form-item>
+          <el-input v-model="dataForm.hzxm" placeholder="户主姓名" clearable/>
+        </el-form-item>
+        <el-form-item>
+          <ren-select placeholder="户主证件类型" dict-type="homestead_cardtype" v-model="dataForm.hzzjlx" clearable/>
+        </el-form-item>
+        <el-form-item>
+          <el-input v-model="dataForm.hzzjhm" placeholder="户主证件号码" clearable/>
+        </el-form-item>
+        <el-form-item>
+          <ren-select placeholder="是否五保户" dict-type="yes_no" v-model="dataForm.sfwbh" clearable/>
+        </el-form-item>
+        <el-form-item>
+          <ren-select placeholder="是否贫困户" dict-type="yes_no" v-model="dataForm.sfpkh" clearable/>
+        </el-form-item>
+        <el-form-item>
+          <ren-select placeholder="数据来源" dict-type="homestead_sjly" v-model="dataForm.sjly" clearable/>
+        </el-form-item>
+        <el-form-item>
+          <el-button @click="getDataList()">{{ $t('query') }}</el-button>
+        </el-form-item>
+      </el-form>
+      <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" :max-height="tableMaxHeight">
+        <el-table-column prop="ysdm" label="要素代码" header-align="center" align="center"></el-table-column>
+        <el-table-column prop="suyqrdm" label="所有权人代码" header-align="center" align="center" width="180px"/>
+        <el-table-column prop="nhdm" label="农户代码" header-align="center" align="center" width="210px"/>
+        <el-table-column prop="hzxm" label="户主姓名" header-align="center" align="center"></el-table-column>
+        <el-table-column prop="hzzjlx_desc" label="户主证件类型" header-align="center" align="center" width="120px"/>
+        <el-table-column prop="hzzjhm" label="户主证件号码" header-align="center" align="center" width="170px"/>
+        <el-table-column prop="txdz" label="通讯地址" header-align="center" align="center" width="160px" show-tooltip-when-overflow/>
+        <el-table-column prop="hncysl" label="户内成员数量" header-align="center" align="center" width="110px"/>
+        <el-table-column prop="sfwbh_desc" label="是否五保户" header-align="center" align="center" width="100px"/>
+        <el-table-column prop="sfpkh_desc" label="是否贫困户" header-align="center" align="center" width="100px"/>
+        <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px" show-tooltip-when-overflow/>
+      </el-table>
+      <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
+                     layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle" @current-change="pageCurrentChange">
+      </el-pagination>
+    </div>
   </el-card>
 </template>
 
@@ -60,12 +56,13 @@
 
   export default {
     mixins: [mixinViewModule],
-    data () {
+    data() {
       return {
         mixinViewModuleOptions: {
           getDataListURL: 'business/homesteadFarmerPage',
           getDataListIsPage: true,
         },
+        tableMaxHeight: 0, // 表格最大高度
         dataForm: {
           regionId: localStorage.userRegionId,
           nhdm: '', // 农户代码
@@ -78,8 +75,13 @@
         }
       }
     },
+    mounted() {
+      this.$nextTick(() => {
+        this.tableMaxHeight = (this.$refs.onlineContainer.parentElement.offsetHeight - 205) + "px";
+      })
+    },
     methods: {
-      pageCurrentChange (page) {
+      pageCurrentChange(page) {
         this.pageCurrentChangeHandle(page, 10000)
       }
     }
