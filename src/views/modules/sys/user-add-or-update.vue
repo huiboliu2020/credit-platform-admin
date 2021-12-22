@@ -33,29 +33,10 @@
         </el-col>
         <el-col>
           <el-form-item prop="regionId" label="所属地区">
-            <treeselect
-                :multiple="false"
-                :options="options"
-                :normalizer="normalizer"
-                :load-options="loadOptions"
-                :placeholder="vpcPlaceholder"
-                @select="treeNodeSelect"
-                class="small_treeselect"
-                ref="mytree"
-                v-model="dataForm.regionid"
-                clearable
-            />
+            <region-treeselect v-if="visible" @change="regionChange" size="small" :placeholder="dataForm.regionName"/>
           </el-form-item>
         </el-col>
       </el-row>
-      <!--<el-row>
-        <el-col :span="12">
-          <el-form-item prop="email" :label="$t('user.email')">
-            <el-input v-model="dataForm.email" :placeholder="$t('user.email')" clearable></el-input>
-          </el-form-item>
-        </el-col>
-
-      </el-row>-->
       <el-row>
         <el-col :span="12">
           <el-form-item prop="roleIdList" :label="$t('user.roleIdList')" class="role-list">
@@ -73,9 +54,6 @@
           </el-form-item>
         </el-col>
       </el-row>
-      <!--<el-form-item prop="deptName" :label="$t('user.deptName')">
-        <ren-dept-tree v-model="dataForm.deptId" :placeholder="$t('dept.title')" :dept-name.sync="dataForm.deptName"></ren-dept-tree>
-      </el-form-item>-->
     </el-form>
     <template slot="footer">
       <el-button @click="visible = false" size="small">{{ $t('cancel') }}</el-button>
@@ -86,43 +64,13 @@
 
 <script>
 import debounce from 'lodash/debounce'
-import Treeselect from '@riophae/vue-treeselect'
-import '@riophae/vue-treeselect/dist/vue-treeselect.css'
 import { isEmail, isMobile } from '@/utils/validate'
 export default {
   data () {
     return {
-      normalizer (node) {
-        let obj
-        // 已经绑定了子节点
-        if (node.children !== null) {
-          obj = {
-            id: node.regionid,
-            label: node.regname,
-            children: node.children
-          }
-        } else {
-          // 如果是最后一层节点
-          if (node.hashchildarea === 1) {
-            obj = {
-              id: node.regionid,
-              label: node.regname
-            }
-            delete node.children
-          } else {
-            obj = {
-              id: node.regionid,
-              label: node.regname
-            }
-          }
-        }
-        return obj
-      },
-      vpcvalue: '请选择行政区划',
       visible: false,
       roleList: [],
       roleIdListDefault: [],
-      options: [],
       dataForm: {
         id: '',
         username: '',
@@ -189,47 +137,9 @@ export default {
           { validator: validateMobile, trigger: 'blur' }
         ]
       }
-    },
-    vpcPlaceholder () {
-      return this.vpcvalue
     }
   },
   methods: {
-    getSubjectList () {
-      return this.$http.get('/regions/busregions/regionid?regionid=' + localStorage.userRegionId + '&firstInto=' + 1).then(({ data: res }) => {
-        if (res.code !== 0) {
-          return this.$message.error(res.msg)
-        }
-        this.options = res.data
-      }).catch(() => {})
-    },
-    treeNodeSelect (node, instanceId) {
-      this.url = `${window.SITE_CONFIG.apiURL}/farmers/busfarmers/upload?regionid=` + node.regionid + '&regname=' + node.regname + `&token=${localStorage.getItem('token')}`
-      this.selectNode = node
-      this.dataForm.regionId = node.regionid
-      // this.$refs.mytree.value = node.regionid
-      this.dataForm.regionName = node.regname
-    },
-    loadOptions ({ action, parentNode, callback }) {
-      if (action === 'LOAD_CHILDREN_OPTIONS') {
-        const url = '/regions/busregions/regionid?regionid=' + parentNode.regionid
-        return this.$http.get(url).then(({
-          data: res
-        }) => {
-          if (res.code !== 0) {
-            return this.$message.error(res.msg)
-          }
-          if (res.data.length === 0) {
-            parentNode.children = []
-            this.$message.warning('此节点没有子节点！')
-          } else {
-            parentNode.children = res.data
-          }
-          callback()
-        }).catch(() => {
-        })
-      }
-    },
     init () {
       this.visible = true
       this.dataForm.deptId = ''
@@ -237,7 +147,6 @@ export default {
         this.$refs.dataForm.resetFields()
         this.roleIdListDefault = []
         Promise.all([
-          this.getSubjectList(),
           this.getRoleList()
         ]).then(() => {
           if (this.dataForm.id) {
@@ -276,6 +185,10 @@ export default {
         }
       }).catch(() => {})
     },
+    regionChange({regionId, regionName}) {
+      this.dataForm.regionId = regionId;
+      this.dataForm.regionName = regionName;
+    },
     // 表单提交
     dataFormSubmitHandle: debounce(function () {
       this.$refs.dataForm.validate((valid) => {
@@ -304,9 +217,6 @@ export default {
         }).catch(() => {})
       })
     }, 1000, { leading: true, trailing: false })
-  },
-  components: {
-    Treeselect
   }
 }
 </script>
