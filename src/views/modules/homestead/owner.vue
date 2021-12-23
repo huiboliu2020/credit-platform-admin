@@ -27,7 +27,7 @@
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" :max-height="tableMaxHeight">
         <el-table-column prop="suyqrdm" label="所有权人代码" header-align="center" align="center" width="180px"/>
-        <el-table-column prop="qydm" label="区域代码" header-align="center" align="center" width="120px"/>
+        <el-table-column prop="qydm" label="区域代码" header-align="center" align="center" width="130px"/>
         <el-table-column prop="suyqrmc" label="所有权人名称" header-align="center" align="center" width="190px"/>
         <el-table-column prop="suyqxz_desc" label="所有权性质" header-align="center" align="center" width="130px"/>
         <el-table-column prop="dbrxm" label="代表人姓名" header-align="center" align="center" width="100px"/>

@@ -33,7 +33,7 @@
         <el-table-column prop="zjdqdfs_desc" label="宅基地取得方式" header-align="center" align="center" width="160px"/>
         <el-table-column prop="zjdqdsj" label="宅基地取得时间" header-align="center" align="center" width="160px"/>
         <el-table-column prop="sffz_desc" label="是否发证" header-align="center" align="center"></el-table-column>
-        <el-table-column prop="zsh" label="证书号" header-align="center" align="center" width="100px"/>
+        <el-table-column prop="zsh" label="证书号" header-align="center" align="center" width="120px"/>
         <el-table-column prop="fzdw" label="发证单位" header-align="center" align="center" width="150px"/>
         <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px" show-tooltip-when-overflow/>
       </el-table>

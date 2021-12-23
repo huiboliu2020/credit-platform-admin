@@ -29,8 +29,8 @@
     <!-- 开发环境 -->
     <% if (process.env.VUE_APP_NODE_ENV === 'dev') { %>
     <script>
-        window.SITE_CONFIG['apiURL'] = 'http://localhost:7004/';
-        //window.SITE_CONFIG['apiURL'] = 'http://103.89.185.125:7004/';
+        //window.SITE_CONFIG['apiURL'] = 'http://localhost:7004/';
+        window.SITE_CONFIG['apiURL'] = 'http://103.89.185.125:7004/';
         window.SITE_CONFIG['socketURL'] ='ws://localhost:7004/websocket';
         window.SITE_CONFIG['bigData'] ='http://103.89.185.113:28081/';
         window.SITE_CONFIG['xinNongYun'] ='http://103.89.185.183:9999/';
