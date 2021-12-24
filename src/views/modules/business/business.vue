@@ -80,7 +80,7 @@
     },
     mounted() {
       this.$nextTick(() => {
-        this.tableMaxHeight = (this.$refs.onlineContainer.parentElement.offsetHeight - 150) + "px";
+        this.tableMaxHeight = (this.$refs.onlineContainer.parentElement.offsetHeight - 138) + "px";
       })
     },
     methods: {
