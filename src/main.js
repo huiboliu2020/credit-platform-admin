@@ -87,6 +87,10 @@ Vue.prototype.elMoneyFormatter = function (row, column, cellValue) {
   return cellValue;
 }
 
+// 四舍五入保留2位小数
+Vue.prototype.toFixedToTwo = function (row, column,cellValue) {
+  return toFixed(cellValue,2);
+}
 new Vue({
   i18n,
   router,
