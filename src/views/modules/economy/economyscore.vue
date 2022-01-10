@@ -34,12 +34,12 @@
         <el-table-column prop="city_county_town_village_name" label="村集体名称" header-align="center" align="center" width="300px" show-overflow-tooltip/>
         <el-table-column prop="village_farmer_score" label="村人口发展指数" sortable="custom" header-align="center" width="150px" align="center" :formatter="toFixedToTwo">
         </el-table-column>
-        <el-table-column prop="village_cash_score" label="村资金发展指数" sortable="custom" header-align="center"  width="150px" align="center" ></el-table-column>
-        <el-table-column prop="village_asset_score" label="村资产发展指数" sortable="custom" header-align="center" width="150px" align="center" ></el-table-column>
-        <el-table-column prop="village_liabilities_score" label="村债务指标" sortable="custom" header-align="center" width="175px" align="center"  />
-        <el-table-column prop="village_income_score" label="村经营收入发展指标" sortable="custom" header-align="center" width="175px" align="center"  />
-        <el-table-column prop="village_total_score" label="村集体经济发展指数" sortable="custom" header-align="center" width="175px" align="center"  />
-        <el-table-column prop="village_total_score_level_desc" label="村集体经济发展评级" sortable="custom" header-align="center" width="175px" align="center"></el-table-column>
+        <el-table-column prop="village_cash_score" label="村资金发展指数" sortable="custom" header-align="center"  width="150px" align="center" :formatter="toFixedToTwo" />
+        <el-table-column prop="village_asset_score" label="村资产发展指数" sortable="custom" header-align="center" width="150px" align="center" :formatter="toFixedToTwo" />
+        <el-table-column prop="village_liabilities_score" label="村债务指标" sortable="custom" header-align="center" width="175px" align="center" :formatter="toFixedToTwo"  />
+        <el-table-column prop="village_income_score" label="村经营收入发展指标" sortable="custom" header-align="center" width="175px" align="center" :formatter="toFixedToTwo"  />
+        <el-table-column prop="village_total_score" label="村集体经济发展指数" sortable="custom" header-align="center" width="175px" align="center" :formatter="toFixedToTwo"  />
+        <el-table-column prop="village_total_score_level_desc" label="村集体经济发展评级" sortable="custom" header-align="center" width="175px" align="center"/>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
                      layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle" @current-change="pageCurrentChange">
@@ -60,6 +60,7 @@
           getDataListIsPage: true,
         },
         tableMaxHeight: 0, // 表格最大高度
+        initTime:'',
         dataForm: {
           regionId: localStorage.userRegionId, // 地区
           villageName: '', // 村集体名称
@@ -69,7 +70,8 @@
         pickerOptions: {
           disabledDate: time => {
            // const date = this.XEUtils.toStringDate(this.dataForm.statTime,'yyyyMMdd').getTime();
-            return time.getTime() > Date.now();
+           //  return time.getTime() > Date.now();
+            return time.getTime() > this.XEUtils.toStringDate(this.initTime,'yyyyMMdd').getTime();
           }
         },
       }
@@ -92,6 +94,7 @@
         ).then(({ data: res }) => {
           if (res.code == 0) {
             this.dataForm.statTime = res.data;
+            this.initTime = res.data;
           }
         }).catch(() => {
         })
