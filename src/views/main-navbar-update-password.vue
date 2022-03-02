@@ -9,14 +9,14 @@
       <el-form-item :label="$t('updatePassword.username')">
         <span>{{ $store.state.user.username }}</span>
       </el-form-item>
-      <el-form-item prop="password" :label="$t('updatePassword.password')">
-        <el-input v-model="dataForm.password" type="password" :placeholder="$t('updatePassword.password')"></el-input>
+      <el-form-item prop="oldpassword" :label="$t('updatePassword.password')">
+        <el-input v-model="dataForm.oldpassword" type="password" :placeholder="$t('updatePassword.password')"></el-input>
       </el-form-item>
-      <el-form-item prop="newPassword" :label="$t('updatePassword.newPassword')">
-        <el-input v-model="dataForm.newPassword" type="password" :placeholder="$t('updatePassword.newPassword')"></el-input>
+      <el-form-item prop="password" :label="$t('updatePassword.newPassword')">
+        <el-input v-model="dataForm.password" type="password" :placeholder="$t('updatePassword.newPassword')"></el-input>
       </el-form-item>
-      <el-form-item prop="confirmPassword" :label="$t('updatePassword.confirmPassword')">
-        <el-input v-model="dataForm.confirmPassword" type="password" :placeholder="$t('updatePassword.confirmPassword')"></el-input>
+      <el-form-item prop="confirmpassword" :label="$t('updatePassword.confirmPassword')">
+        <el-input v-model="dataForm.confirmpassword" type="password" :placeholder="$t('updatePassword.confirmPassword')"></el-input>
       </el-form-item>
     </el-form>
     <template slot="footer">
@@ -34,28 +34,29 @@ export default {
     return {
       visible: false,
       dataForm: {
+        oldpassword: '',
         password: '',
-        newPassword: '',
-        confirmPassword: ''
+        confirmpassword: '',
+        username:''
       }
     }
   },
   computed: {
     dataRule () {
       var validateConfirmPassword = (rule, value, callback) => {
-        if (this.dataForm.newPassword !== value) {
+        if (this.dataForm.password !== value) {
           return callback(new Error(this.$t('updatePassword.validate.confirmPassword')))
         }
         callback()
       }
       return {
+        oldpassword: [
+          { required: true, message: this.$t('validate.required'), trigger: 'blur' }
+        ],
         password: [
           { required: true, message: this.$t('validate.required'), trigger: 'blur' }
         ],
-        newPassword: [
-          { required: true, message: this.$t('validate.required'), trigger: 'blur' }
-        ],
-        confirmPassword: [
+        confirmpassword: [
           { required: true, message: this.$t('validate.required'), trigger: 'blur' },
           { validator: validateConfirmPassword, trigger: 'blur' }
         ]
@@ -75,14 +76,17 @@ export default {
         if (!valid) {
           return false
         }
-        this.$http.put('/sys/user/password', this.dataForm).then(({ data: res }) => {
+        this.dataForm.username = localStorage.getItem("username");
+        this.$http.put(`${window.SITE_CONFIG.xinNongYun}usercenter/user/updatePassword`, this.dataForm, {headers:{
+          "x-platform-flag":localStorage.getItem("platformFlag"),"x-access-token":localStorage.getItem("userToken")
+          }}).then(({ data: res }) => {
           if (res.code !== 0) {
             return this.$message.error(res.msg)
           }
           this.$message({
-            message: this.$t('prompt.success'),
+            message: res.msg,
             type: 'success',
-            duration: 500,
+            duration: 1000,
             onClose: () => {
               this.visible = false
               clearLoginInfo()
