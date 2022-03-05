@@ -43,6 +43,14 @@ export default {
   },
   computed: {
     dataRule () {
+      let pwdPattern = (rule,value,callback) =>{
+        let patt = /^(?=.*\d)(?=.*[a-zA-Z])((?=.*[`~!@#$%^&*()_\-+=<>?:"{}|,.\/;'\\[\]·~！@#￥%……&*（）——\-+={}|《》？：“”【】、；‘'，。、])?[\da-zA-Z`~!@#$%^&*()_\-+=<>?:"{}|,.\/;'\\[\]·~!@#￥%……&*（）——\-+={}|《》？：“”【】、；‘'，。、]){8,20}$/;
+        if (value && !patt.test(value)) {
+          callback(new Error("密码至少包含数字和字母组合，支持特殊字符，长度8-20位。"));
+        } else {
+          callback();
+        }
+      }
       var validateConfirmPassword = (rule, value, callback) => {
         if (this.dataForm.password !== value) {
           return callback(new Error(this.$t('updatePassword.validate.confirmPassword')))
@@ -54,10 +62,12 @@ export default {
           { required: true, message: this.$t('validate.required'), trigger: 'blur' }
         ],
         password: [
-          { required: true, message: this.$t('validate.required'), trigger: 'blur' }
+          { required: true, message: this.$t('validate.required'), trigger: 'blur' },
+          {validator: pwdPattern, trigger: 'blur'}
         ],
         confirmpassword: [
           { required: true, message: this.$t('validate.required'), trigger: 'blur' },
+          {validator: pwdPattern, trigger: 'blur'},
           { validator: validateConfirmPassword, trigger: 'blur' }
         ]
       }
