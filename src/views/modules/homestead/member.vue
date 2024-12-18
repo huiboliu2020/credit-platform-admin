@@ -21,6 +21,9 @@
         <el-form-item>
           <el-button @click="getDataList()">{{ $t('query') }}</el-button>
         </el-form-item>
+        <el-form-item>
+          <el-button type="info" @click="exportHandle()">{{ $t('export') }}</el-button>
+        </el-form-item>
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" :max-height="tableMaxHeight">
         <el-table-column prop="nhdm" label="农户代码" header-align="center" align="center" width="210px"/>
@@ -52,6 +55,7 @@
         mixinViewModuleOptions: {
           getDataListURL: 'business/homesteadMemberPage',
           getDataListIsPage: true,
+          exportURL: '/business/homesteadMemberExport',
         },
         tableMaxHeight: 0, // 表格最大高度
         dataForm: {
