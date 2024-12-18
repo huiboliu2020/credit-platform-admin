@@ -29,61 +29,67 @@
         </el-form-item>
         <el-form-item>
           <el-button @click="getDataList()">{{ $t('query') }}</el-button>
+          <el-button type="primary" @click="exportHandle()">{{ $t('export') }}</el-button>
         </el-form-item>
       </el-form>
-      <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" :max-height="tableMaxHeight">
+      <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle"
+                :max-height="tableMaxHeight">
         <el-table-column prop="ysdm" label="要素代码" header-align="center" align="center"></el-table-column>
         <el-table-column prop="suyqrdm" label="所有权人代码" header-align="center" align="center" width="180px"/>
         <el-table-column prop="nhdm" label="农户代码" header-align="center" align="center" width="210px"/>
         <el-table-column prop="hzxm" label="户主姓名" header-align="center" align="center"></el-table-column>
         <el-table-column prop="hzzjlx_desc" label="户主证件类型" header-align="center" align="center" width="120px"/>
         <el-table-column prop="hzzjhm" label="户主证件号码" header-align="center" align="center" width="170px"/>
-        <el-table-column prop="txdz" label="通讯地址" header-align="center" align="center" width="160px" show-tooltip-when-overflow/>
+        <el-table-column prop="txdz" label="通讯地址" header-align="center" align="center" width="160px"
+                         show-tooltip-when-overflow/>
         <el-table-column prop="hncysl" label="户内成员数量" header-align="center" align="center" width="110px"/>
         <el-table-column prop="sfwbh_desc" label="是否五保户" header-align="center" align="center" width="100px"/>
         <el-table-column prop="sfpkh_desc" label="是否贫困户" header-align="center" align="center" width="100px"/>
-        <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px" show-tooltip-when-overflow/>
+        <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px"
+                         show-tooltip-when-overflow/>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
-                     layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle" @current-change="pageCurrentChange">
+                     layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle"
+                     @current-change="pageCurrentChange">
       </el-pagination>
     </div>
   </el-card>
 </template>
 
 <script>
-  import mixinViewModule from '@/mixins/view-module'
+import mixinViewModule from '@/mixins/view-module'
 
-  export default {
-    mixins: [mixinViewModule],
-    data() {
-      return {
-        mixinViewModuleOptions: {
-          getDataListURL: 'business/homesteadFarmerPage',
-          getDataListIsPage: true,
-        },
-        tableMaxHeight: 0, // 表格最大高度
-        dataForm: {
-          regionId: localStorage.userRegionId,
-          nhdm: '', // 农户代码
-          hzxm: '', // 户主姓名
-          hzzjlx: '', // 户主证件类型
-          hzzjhm: '', // 户主证件号码
-          sfwbh: '', // 是否五保户
-          sfpkh: '', // 是否贫困户
-          sjly: '', // 数据来源
-        }
-      }
-    },
-    mounted() {
-      this.$nextTick(() => {
-        this.tableMaxHeight = (this.$refs.onlineContainer.parentElement.offsetHeight - 205) + "px";
-      })
-    },
-    methods: {
-      pageCurrentChange(page) {
-        this.pageCurrentChangeHandle(page, 10000)
+export default {
+  mixins: [mixinViewModule],
+  data () {
+    return {
+      mixinViewModuleOptions: {
+        getDataListURL: 'business/homesteadFarmerPage',
+        getDataListIsPage: true,
+        exportURL: 'business/exportFarmer'
+      },
+      tableMaxHeight: 0, // 表格最大高度
+      dataForm: {
+        regionId: localStorage.userRegionId,
+        nhdm: '', // 农户代码
+        hzxm: '', // 户主姓名
+        hzzjlx: '', // 户主证件类型
+        hzzjhm: '', // 户主证件号码
+        sfwbh: '', // 是否五保户
+        sfpkh: '', // 是否贫困户
+        sjly: '', // 数据来源
       }
     }
+  },
+  mounted () {
+    this.$nextTick(() => {
+      this.tableMaxHeight = (this.$refs.onlineContainer.parentElement.offsetHeight - 205) + 'px'
+    })
+  },
+  methods: {
+    pageCurrentChange (page) {
+      this.pageCurrentChangeHandle(page, 10000)
+    }
   }
+}
 </script>
