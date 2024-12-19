@@ -60,7 +60,7 @@
         mixinViewModuleOptions: {
           getDataListURL: 'business/farmerPage',
           getDataListIsPage: true,
-          exportURL: 'business/exportFarmer'
+          exportURL: 'business/farmerExport'
         },
         tableMaxHeight: 0, // 表格最大高度
         dataForm: {
