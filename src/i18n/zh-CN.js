@@ -3,7 +3,7 @@ const t = {}
 t.loading = '加载中...'
 
 t.brand = {}
-t.brand.lg = '农村信用大数据平台'
+t.brand.lg = '三农金融基础数据管理平台'
 t.brand.mini = '信用平台'
 
 t.add = '新增'
