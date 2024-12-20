@@ -2,7 +2,7 @@
 <!-- aui-page__login -->
   <div class="api-login-color">
     <div class="api-login-bg">
-      <img class="logo-icons" src="../../assets/img/logo.png"/>
+<!--      <img class="logo-icons" src="../../assets/img/logo.png"/>-->
       <div class="aui-content__wrapper">
         <main class="aui-content">
           <div class="login-body-main">
