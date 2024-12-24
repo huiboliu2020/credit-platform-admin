@@ -4,7 +4,9 @@
     <div ref="onlineContainer">
       <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
         <el-form-item style="width: 240px">
-          <region-treeselect v-model="dataForm.regionId" placeholder="地区"/>
+          <el-select v-model="dataForm.regionId" placeholder="地区">
+            <el-option label="南高村" value="130503100226"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-input v-model="dataForm.zjddm" placeholder="宅基地代码" clearable/>
@@ -65,7 +67,8 @@ export default {
       },
       tableMaxHeight: 0, // 表格最大高度
       dataForm: {
-        regionId: localStorage.userRegionId,
+        // regionId: localStorage.userRegionId,
+        regionId: '130503100226',
         zjddm: '', // 宅基地代码
         sfcz: '', // 是否超占
         zjdqdfs: '', // 宅基地取得方式
