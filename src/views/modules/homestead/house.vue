@@ -5,9 +5,10 @@
       <el-form :inline="true" :model="dataForm" size="medium" @keyup.enter.native="getDataList()">
         <el-form-item style="width: 207px">
 <!--          <region-treeselect v-model="dataForm.regionId" placeholder="地区" size="medium"/>-->
-          <el-select v-model="dataForm.regionId" placeholder="地区">
-            <el-option label="南高村" value="130503100226"></el-option>
-          </el-select>
+<!--          <el-select v-model="dataForm.regionId" placeholder="地区">-->
+<!--            <el-option label="南高村" value="130503100226"></el-option>-->
+<!--          </el-select>-->
+          <el-cascader v-model="dataForm.regionId" placeholder="地区" :options="options" :show-all-levels="false" clearable @change="handleChange"></el-cascader>
         </el-form-item>
         <el-form-item>
           <el-input v-model="dataForm.zjddm" placeholder="宅基地代码" clearable/>
@@ -41,7 +42,7 @@
         </el-form-item>
         <el-form-item>
           <el-button @click="getDataList()">{{ $t('query') }}</el-button>
-          <el-button type="primary" @click="exportHandle()">{{ $t('export') }}</el-button>
+          <el-button type="primary" @click="visible = true">{{ $t('export') }}</el-button>
         </el-form-item>
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle"
@@ -66,17 +67,35 @@
         <el-table-column prop="fwxz_desc" label="房屋性质" header-align="center" align="center" width="160px"/>
         <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px"
                          show-tooltip-when-overflow/>
+        <el-table-column prop="sjjyjg" label="校验结果" header-align="center" align="center" width="150px">
+        </el-table-column>>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
                      layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle"
                      @current-change="pageCurrentChange">
       </el-pagination>
     </div>
+    <el-dialog :visible.sync="visible" title="导出" :close-on-click-modal="false" :close-on-press-escape="false" width="30%">
+      <el-form :model="dataForm" ref="dataForm" @keyup.enter.native="dataFormSubmitHandle()" :label-width="$i18n.locale === 'en-US' ? '120px' : '120px'">
+        <el-form-item label="请选择导出格式" prop="longMarker">
+          <el-radio-group v-model="exportStyle">
+            <el-radio label="excel">excel</el-radio>
+            <el-radio label="txt">txt</el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+      <template slot="footer">
+        <el-button @click="dataFormSubmitHandle()">确定</el-button>
+        <el-button @click="visible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </el-card>
 </template>
 
 <script>
 import mixinViewModule from '@/mixins/view-module'
+import qs from "qs";
+import Cookies from "js-cookie";
 
 export default {
   mixins: [mixinViewModule],
@@ -87,6 +106,8 @@ export default {
         getDataListIsPage: true,
         exportURL: 'business/exporthomesteadHouse'
       },
+      visible: false,
+      exportStyle: 'excel',
       tableMaxHeight: 0, // 表格最大高度
       dataForm: {
         // regionId: localStorage.userRegionId,
@@ -101,7 +122,18 @@ export default {
         fwlx: '', // 房屋类型
         fwxz: '', // 房屋性质
         sjly: '', // 数据来源
-      }
+      },
+      options: [{
+        value: '130503100',
+        label: '南大郭镇',
+        children: [{
+          value: '130503100226',
+          label: '南高村'
+        }, {
+          value: '130503100206',
+          label: '李马村'
+        }]
+      }]
     }
   },
   mounted () {
@@ -112,6 +144,17 @@ export default {
   methods: {
     pageCurrentChange (page) {
       this.pageCurrentChangeHandle(page, 10000)
+    },
+    handleChange (value) {
+      this.dataForm.regionId = value[1]
+    },
+    dataFormSubmitHandle () {
+      var params = qs.stringify({
+        token: Cookies.get('token'),
+        ...this.dataForm
+      })
+      window.location.href = `${window.SITE_CONFIG.apiURL}${this.mixinViewModuleOptions.exportURL}?${params}`
+      this.visible = false
     }
   }
 }

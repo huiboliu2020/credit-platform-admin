@@ -4,9 +4,7 @@
     <div ref="onlineContainer">
       <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
         <el-form-item style="width: 240px">
-          <el-select v-model="dataForm.regionId" placeholder="地区">
-            <el-option label="南高村" value="130503100226"></el-option>
-          </el-select>
+          <el-cascader v-model="dataForm.regionId" placeholder="地区" :options="options" :show-all-levels="false" clearable @change="handleChange"></el-cascader>
         </el-form-item>
         <el-form-item>
           <el-input v-model="dataForm.zjddm" placeholder="宅基地代码" clearable/>
@@ -28,7 +26,7 @@
           <el-button @click="getDataList()">{{ $t('query') }}</el-button>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="exportHandle()">{{ $t('export') }}</el-button>
+          <el-button type="primary" @click="visible = true">{{ $t('export') }}</el-button>
         </el-form-item>
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle"
@@ -37,24 +35,45 @@
         <el-table-column prop="zjdpzmj" label="宅基地批准面积（㎡）" header-align="center" align="center" width="170px"/>
         <el-table-column prop="sfcz_desc" label="是否超占" header-align="center" align="center"/>
         <el-table-column prop="czmj" label="超占面积（㎡）" header-align="center" align="center" width="120px"/>
-        <el-table-column prop="zjdqdfs_desc" label="宅基地取得方式" header-align="center" align="center" width="160px"/>
-        <el-table-column prop="zjdqdsj" label="宅基地取得时间" header-align="center" align="center" width="160px"/>
+        <el-table-column prop="zjdqdfs_desc" label="宅基地取得方式" header-align="center" align="center" width="160px">
+        </el-table-column>>
+        <el-table-column prop="zjdqdsj" label="宅基地取得时间" header-align="center" align="center" width="160px">
+        </el-table-column>>
         <el-table-column prop="sffz_desc" label="是否发证" header-align="center" align="center"></el-table-column>
         <el-table-column prop="zsh" label="证书号" header-align="center" align="center" width="120px"/>
-        <el-table-column prop="fzdw" label="发证单位" header-align="center" align="center" width="150px"/>
+        <el-table-column prop="fzdw" label="发证单位" header-align="center" align="center" width="150px">
+        </el-table-column>>
         <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px"
                          show-tooltip-when-overflow/>
+        <el-table-column prop="sjjyjg" label="校验结果" header-align="center" align="center" width="150px">
+        </el-table-column>>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
                      layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle"
                      @current-change="pageCurrentChange">
       </el-pagination>
     </div>
+    <el-dialog :visible.sync="visible" title="导出" :close-on-click-modal="false" :close-on-press-escape="false" width="30%">
+      <el-form :model="dataForm" ref="dataForm" @keyup.enter.native="dataFormSubmitHandle()" :label-width="$i18n.locale === 'en-US' ? '120px' : '120px'">
+        <el-form-item label="请选择导出格式" prop="longMarker">
+          <el-radio-group v-model="exportStyle">
+            <el-radio label="excel">excel</el-radio>
+            <el-radio label="txt">txt</el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+      <template slot="footer">
+        <el-button @click="dataFormSubmitHandle()">确定</el-button>
+        <el-button @click="visible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </el-card>
 </template>
 
 <script>
 import mixinViewModule from '@/mixins/view-module'
+import qs from "qs";
+import Cookies from "js-cookie";
 
 export default {
   mixins: [mixinViewModule],
@@ -65,6 +84,8 @@ export default {
         getDataListIsPage: true,
         exportURL: 'business/exportHomestead'
       },
+      visible: false,
+      exportStyle: 'excel',
       tableMaxHeight: 0, // 表格最大高度
       dataForm: {
         // regionId: localStorage.userRegionId,
@@ -74,7 +95,18 @@ export default {
         zjdqdfs: '', // 宅基地取得方式
         sffz: '', // 是否发证
         sjly: '', // 数据来源
-      }
+      },
+      options: [{
+        value: '130503100',
+        label: '南大郭镇',
+        children: [{
+          value: '130503100226',
+          label: '南高村'
+        }, {
+          value: '130503100206',
+          label: '李马村'
+        }]
+      }]
     }
   },
   mounted () {
@@ -85,6 +117,17 @@ export default {
   methods: {
     pageCurrentChange (page) {
       this.pageCurrentChangeHandle(page, 10000)
+    },
+    handleChange (value) {
+      this.dataForm.regionId = value[1]
+    },
+    dataFormSubmitHandle () {
+      var params = qs.stringify({
+        token: Cookies.get('token'),
+        ...this.dataForm
+      })
+      window.location.href = `${window.SITE_CONFIG.apiURL}${this.mixinViewModuleOptions.exportURL}?${params}`
+      this.visible = false
     }
   }
 }
