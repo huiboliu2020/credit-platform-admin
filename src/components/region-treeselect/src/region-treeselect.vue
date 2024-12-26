@@ -31,6 +31,7 @@
       }
     },
     props: {
+      yanshi: Boolean, // 是否演示
       placeholder: {
         type: String,
         default: '请选择行政区划'
@@ -85,7 +86,9 @@
             }
             if (res.data.length === 0) {
               parentNode.children = []
-              this.$message.warning(`此节点没有子节点！`)
+              if (!this.yanshi) {
+                this.$message.warning('此节点没有子节点！')
+              }
             } else {
               parentNode.children = res.data
             }
@@ -128,7 +131,34 @@
           if (res.code !== 0) {
             return this.$message.error(res.msg)
           }
-          this.options = res.data
+          if (this.yanshi) {
+            this.options = [
+              {
+                id: '130503100',
+                regionid: '130503100',
+                regname: '南大郭镇',
+                level: 4,
+                children: [
+                  {
+                    id: '130503100226',
+                    regionid: '130503100226',
+                    regname: '南高村',
+                    level: 4,
+                    children: []
+                  },{
+                    id: '130503100206',
+                    regionid: '130503100206',
+                    regname: '李马村',
+                    level: 5,
+                    children: []
+                  }
+                ]
+              }
+            ]
+          } else {
+            console.log('初始化根节点', res.data)
+            this.options = res.data
+          }
           this.emitChangeEvent(this.options[0])
         })
       },

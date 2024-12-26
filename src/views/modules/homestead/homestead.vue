@@ -4,7 +4,8 @@
     <div ref="onlineContainer">
       <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
         <el-form-item style="width: 240px">
-          <el-cascader v-model="dataForm.regionId" placeholder="地区" :options="options" :show-all-levels="false" clearable @change="handleChange"></el-cascader>
+<!--          <el-cascader v-model="dataForm.regionId" placeholder="地区" :options="options" :show-all-levels="false" clearable @change="handleChange"></el-cascader>-->
+          <region-treeselect v-model="dataForm.regionId" placeholder="地区" :yanshi="true"/>
         </el-form-item>
         <el-form-item>
           <el-input v-model="dataForm.zjddm" placeholder="宅基地代码" clearable/>

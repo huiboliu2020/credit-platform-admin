@@ -8,7 +8,8 @@
 <!--          <el-select v-model="dataForm.regionId" placeholder="地区">-->
 <!--            <el-option label="南高村" value="130503100226"></el-option>-->
 <!--          </el-select>-->
-          <el-cascader v-model="dataForm.regionId" placeholder="地区" :options="options" :show-all-levels="false" clearable @change="handleChange"></el-cascader>
+<!--          <el-cascader v-model="dataForm.regionId" placeholder="地区" :options="options" :show-all-levels="false" clearable @change="handleChange"></el-cascader>-->
+          <region-treeselect v-model="dataForm.regionId" placeholder="地区" :yanshi="true"/>
         </el-form-item>
         <el-form-item>
           <el-input v-model="dataForm.nhdm" placeholder="农户代码" clearable/>
