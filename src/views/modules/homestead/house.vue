@@ -97,6 +97,7 @@
 import mixinViewModule from '@/mixins/view-module'
 import qs from "qs";
 import Cookies from "js-cookie";
+import {toFixed} from "@/utils/validate";
 
 export default {
   mixins: [mixinViewModule],
@@ -156,6 +157,40 @@ export default {
       })
       window.location.href = `${window.SITE_CONFIG.apiURL}${this.mixinViewModuleOptions.exportURL}?${params}`
       this.visible = false
+    },
+    query () {
+      this.dataListLoading = true
+      this.$http.get(
+          this.mixinViewModuleOptions.getDataListURL,
+          {
+            params: {
+              order: this.order,
+              orderField: this.orderField,
+              page: this.mixinViewModuleOptions.getDataListIsPage ? this.page : null,
+              limit: this.mixinViewModuleOptions.getDataListIsPage ? this.limit : null,
+              ...this.dataForm
+            }
+          }
+      ).then(({ data: res }) => {
+        this.dataListLoading = false
+        if (res.code !== 0) {
+          this.dataList = []
+          this.total = 0
+          return this.$message.error(res.msg)
+        }
+        this.dataList = this.mixinViewModuleOptions.getDataListIsPage ? res.data.list : res.data
+        this.total = this.mixinViewModuleOptions.getDataListIsPage ? res.data.total : 0
+        this.dataList.forEach(e=>{
+          e.hx_desc = '三居室'
+          e.hxjg_desc = '平层'
+          e.fwyt_desc = '住宅'
+          e.fjzdmj = (e.jzmj * 1.5).toFixed(2)
+          e.sfjf_desc = '否'
+          e.sfcf_desc = '否'
+        })
+      }).catch(() => {
+        this.dataListLoading = false
+      })
     }
   }
 }
