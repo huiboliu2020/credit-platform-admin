@@ -53,6 +53,12 @@
         <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px"
                          show-tooltip-when-overflow/>
         <el-table-column prop="sjjyjg" label="校验结果" header-align="center" align="center" width="150px">
+          <template slot-scope="scope" >
+            <div style="color: green">
+              {{ scope.row.sjjyjg }}
+              <i v-if="scope.row.sjjyjg === '数据校验通过'" class="el-icon-success"></i>
+            </div>
+          </template>
         </el-table-column>>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
