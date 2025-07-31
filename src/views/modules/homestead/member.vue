@@ -53,8 +53,8 @@
       <el-form :model="dataForm" ref="dataForm" @keyup.enter.native="dataFormSubmitHandle()" :label-width="$i18n.locale === 'en-US' ? '120px' : '120px'">
         <el-form-item label="请选择导出格式" prop="longMarker">
           <el-radio-group v-model="exportStyle">
-            <el-radio label="excel">excel</el-radio>
-            <el-radio label="txt">txt</el-radio>
+            <el-radio value="excel" label="excel">excel</el-radio>
+            <el-radio value="txt" label="txt">txt</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -119,6 +119,7 @@ export default {
     dataFormSubmitHandle () {
       var params = qs.stringify({
         token: Cookies.get('token'),
+        exportStyle:this.exportStyle,
         ...this.dataForm
       })
       window.location.href = `${window.SITE_CONFIG.apiURL}${this.mixinViewModuleOptions.exportURL}?${params}`
