@@ -114,6 +114,78 @@ export default {
                     return this.$message.error(res.msg)
                 }
                this.creditObj = res.result.records[0];
+                if(this.creditObj.businessName == "深泽县双旺养猪场"){
+                  // this.creditObj.legalPersonName = ""
+                  this.creditObj.registeredCapital = "100"
+                  // this.creditObj.businessLicense = ""
+
+                  this.creditObj.mainBusinessType_dictText = "猪的饲养与销售"
+                  this.creditObj.businessType_dictText = "农业企业"
+                  // this.creditObj.registrationTime = ""
+                  this.creditObj.organizationId = "MA08YUFT4"
+                  this.creditObj.realCapital = "100"
+                  this.creditObj.contactTel = "130****4909"
+                  // this.creditObj.businessScope = ""
+                  // this.creditObj.address = ""
+
+                  this.creditObj.businessServiceContent_dictText = "猪的饲养、销售"
+                  // this.creditObj.industry = ""
+                  // this.creditObj.isCertification_dictText = ""
+                  // this.creditObj.demonstrationLevel_dictText = ""
+                  this.creditObj.employeeCount = "5人"
+
+                  this.creditObj.memberCount = "11-20人"
+                  this.creditObj.flowLand = "20亩"
+                  this.creditObj.industryScale = "小型（年产值<50万）"
+                  this.creditObj.zztdgm = "露地种植"
+                  this.creditObj.zzpz = "小麦/玉米"
+                  this.creditObj.zzcl = "年产量<100吨"
+
+                  this.creditObj.yztdgm = "保育区"
+                  this.creditObj.yzpz = "长白猪"
+                  this.creditObj.yzcl = "1000头"
+
+                  this.creditObj.wghrz = "0"
+                  this.creditObj.lscprz = "0"
+                  this.creditObj.yjcprz = "0"
+                  this.creditObj.zcsbmc = "双旺"
+                }else if(this.creditObj.businessName == "丰宁满族自治县坦途水利农民专业合作社"){
+                  // this.creditObj.legalPersonName = ""
+                  // this.creditObj.registeredCapital = ""
+                  // this.creditObj.businessLicense = ""
+
+                  this.creditObj.mainBusinessType_dictText = "水利灌溉设备技术服务"
+                  this.creditObj.businessType_dictText = "专业合作社"
+                  // this.creditObj.registrationTime = ""
+                  // this.creditObj.organizationId = ""
+                  this.creditObj.realCapital = "100"
+                  this.creditObj.contactTel = "156****3324"
+                  // this.creditObj.businessScope = ""
+                  // this.creditObj.address = ""
+
+                  this.creditObj.businessServiceContent_dictText = "水利设备销售、灌溉技术推广"
+                  // this.creditObj.industry = ""
+                  this.creditObj.isCertification_dictText = "未通过"
+                  this.creditObj.demonstrationLevel_dictText = "县级示范"
+                  this.creditObj.employeeCount = "10人"
+
+                  this.creditObj.memberCount = "21-50人"
+                  this.creditObj.flowLand = "50亩以下"
+                  this.creditObj.industryScale = "中型（50-200万）"
+                  this.creditObj.zztdgm = "大棚种植"
+                  this.creditObj.zzpz = "花卉"
+                  this.creditObj.zzcl = "100-500吨"
+
+                  this.creditObj.yztdgm = "工厂化养殖"
+                  this.creditObj.yzpz = "淡水鱼"
+                  this.creditObj.yzcl = "500-2000头"
+
+                  this.creditObj.wghrz = "0"
+                  this.creditObj.lscprz = "0"
+                  this.creditObj.yjcprz = "0"
+                  this.creditObj.zcsbmc = "无"
+                }
+
             }).catch(() => {
               this.$message.error('网络不给力，请稍后重试');
             })
