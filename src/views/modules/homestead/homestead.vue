@@ -47,6 +47,12 @@
         <el-table-column prop="sjly_desc" label="数据来源" header-align="center" align="center" width="220px"
                          show-tooltip-when-overflow/>
         <el-table-column prop="sjjyjg" label="校验结果" header-align="center" align="center" width="150px">
+          <template slot-scope="scope" >
+            <div style="color: green">
+              {{ scope.row.sjjyjg }}
+              <i v-if="scope.row.sjjyjg === '数据校验通过'" class="el-icon-success"></i>
+            </div>
+          </template>
         </el-table-column>>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
@@ -58,8 +64,8 @@
       <el-form :model="dataForm" ref="dataForm" @keyup.enter.native="dataFormSubmitHandle()" :label-width="$i18n.locale === 'en-US' ? '120px' : '120px'">
         <el-form-item label="请选择导出格式" prop="longMarker">
           <el-radio-group v-model="exportStyle">
-            <el-radio label="excel">excel</el-radio>
-            <el-radio label="txt">txt</el-radio>
+            <el-radio value="excel" label="excel">excel</el-radio>
+            <el-radio value="txt" label="txt">txt</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -125,6 +131,7 @@ export default {
     dataFormSubmitHandle () {
       var params = qs.stringify({
         token: Cookies.get('token'),
+        exportStyle:this.exportStyle,
         ...this.dataForm
       })
       window.location.href = `${window.SITE_CONFIG.apiURL}${this.mixinViewModuleOptions.exportURL}?${params}`
