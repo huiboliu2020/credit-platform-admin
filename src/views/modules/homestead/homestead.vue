@@ -32,6 +32,11 @@
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle"
                 :max-height="tableMaxHeight">
+        <el-table-column label="溯源编码" header-align="center" align="center" width="270px">
+          <template slot-scope="scope">
+            1001009{{scope.row.zjddm}}
+          </template>
+        </el-table-column>
         <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="220px"/>
         <el-table-column prop="zjdpzmj" label="宅基地批准面积（㎡）" header-align="center" align="center" width="170px"/>
         <el-table-column prop="sfcz_desc" label="是否超占" header-align="center" align="center"/>

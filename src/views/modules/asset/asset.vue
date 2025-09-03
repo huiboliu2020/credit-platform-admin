@@ -14,6 +14,11 @@
         </el-form-item>
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" :max-height="tableMaxHeight">
+        <el-table-column label="溯源编码" header-align="center" align="center" width="230px">
+          <template slot-scope="scope">
+            1001008{{scope.row.asset_code}}
+          </template>
+        </el-table-column>
         <el-table-column prop="village_name" label="所属区划" header-align="center" align="center">
           <template slot-scope="scope">
             <template v-if="scope.row.village_id != '-9999'">{{scope.row.village_name}}</template>
