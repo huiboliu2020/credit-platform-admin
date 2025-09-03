@@ -39,6 +39,11 @@
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle"
                 :max-height="tableMaxHeight">
+        <el-table-column label="溯源编码" header-align="center" align="center" width="220px">
+          <template slot-scope="scope">
+            1001011{{scope.row.nhdm}}
+          </template>
+        </el-table-column>
         <el-table-column prop="ysdm" label="要素代码" header-align="center" align="center"></el-table-column>
         <el-table-column prop="suyqrdm" label="所有权人代码" header-align="center" align="center" width="180px"/>
         <el-table-column prop="nhdm" label="农户代码" header-align="center" align="center" width="210px"/>

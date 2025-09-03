@@ -34,6 +34,11 @@
         </el-form-item>
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" :max-height="tableMaxHeight">
+        <el-table-column label="溯源编码" header-align="center" align="center" width="220px">
+          <template slot-scope="scope">
+            1001014{{scope.row.bdcqzh}}
+          </template>
+        </el-table-column>
         <el-table-column prop="shyqrdm" label="使用权人代码" header-align="center" align="center" width="160px"/>
         <el-table-column prop="bdcdyh" label="不动产单元号" header-align="center" align="center" width="150px"/>
         <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="130px"/>
