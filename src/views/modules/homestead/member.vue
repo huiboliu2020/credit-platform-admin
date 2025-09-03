@@ -33,7 +33,7 @@
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle" :max-height="tableMaxHeight">
         <el-table-column label="溯源编码" header-align="center" align="center" width="220px">
           <template slot-scope="scope">
-            1001012{{scope.row.zjhm}}
+            1001012{{testText(scope.row.zjhm)}}
           </template>
         </el-table-column>
         <el-table-column prop="nhdm" label="农户代码" header-align="center" align="center" width="210px"/>
@@ -123,6 +123,14 @@ export default {
   methods: {
     pageCurrentChange(page) {
       this.pageCurrentChangeHandle(page, 10000)
+    },
+    testText(data){
+      if (data != null && data != '' && data.length > 10) {
+        let value = data.substring(0,6)+data.substring(data.length - 4);
+        return value;
+      }else{
+        return '';
+      }
     },
     handleChange (value) {
       this.dataForm.regionId = value[1]
