@@ -49,7 +49,7 @@
         <el-table-column prop="homestead_area1" label="宅基地使用面积（㎡）" header-align="center" align="center" width="130px"/>
         <el-table-column :label="$t('handle')" fixed="right" header-align="center" align="center" width="150">
           <template slot-scope="scope">
-            <el-button type="text" size="small" @click="catQRCode(scope.row)">查看</el-button>
+            <el-button type="text" size="small" @click="catQRCode(scope.row)">生成二维码</el-button>
           </template>
         </el-table-column>
       </el-table>
