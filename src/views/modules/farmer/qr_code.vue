@@ -53,7 +53,7 @@
       console.log(this.token,'token')
       console.log(this.dataForm,'form')
       this.$http.get('/business/getQRresult',{params:this.dataForm,
-        headers: { 'token': this.token }}).then(({ data: res }) => {
+        headers: { 'token1': this.token }}).then(({ data: res }) => {
         if (res.code !== 0) {
           return this.$message.error(res.msg)
         }
