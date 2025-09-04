@@ -47,16 +47,26 @@
         <el-table-column prop="nation" label="民族" header-align="center" align="center"></el-table-column>
         <el-table-column prop="contracted_land_area2" label="承包地确权面积（亩）" header-align="center" align="center" width="130px"/>
         <el-table-column prop="homestead_area1" label="宅基地使用面积（㎡）" header-align="center" align="center" width="130px"/>
+        <el-table-column :label="$t('handle')" fixed="right" header-align="center" align="center" width="150">
+          <template slot-scope="scope">
+            <el-button type="text" size="small" @click="catQRCode(scope.row)">查看</el-button>
+          </template>
+        </el-table-column>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
                      layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle" @current-change="pageCurrentChange">
       </el-pagination>
+      <el-dialog :visible.sync="dialogVisible" width="40%">
+        <img width="400px" height="400px" :src="dialogImageUrl" alt="">
+      </el-dialog>
     </div>
   </el-card>
 </template>
 
 <script>
   import mixinViewModule from '@/mixins/view-module'
+  import qs from "qs";
+  import Cookies from "js-cookie";
 
   export default {
     mixins: [mixinViewModule],
@@ -73,7 +83,9 @@
           fname: '', // 姓名
           idnumber: '', // 身份证号
           phone: '', // 联系方式
-        }
+        },
+        dialogImageUrl: '',
+        dialogVisible: false
       }
     },
     mounted() {
@@ -92,7 +104,15 @@
         }else{
           return '';
         }
-      }
+      },
+      catQRCode(row) {
+        var params = qs.stringify({
+          token: Cookies.get('token'),
+          farmer_id: row.farmer_id
+        })
+        this.dialogImageUrl = `${window.SITE_CONFIG.apiURL}`+'business/getQRCode?'+`${params}`;
+        this.dialogVisible = true;
+      },
     }
   }
 </script>
