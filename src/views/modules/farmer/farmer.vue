@@ -49,14 +49,14 @@
         <el-table-column prop="homestead_area1" label="宅基地使用面积（㎡）" header-align="center" align="center" width="130px"/>
         <el-table-column :label="$t('handle')" fixed="right" header-align="center" align="center" width="150">
           <template slot-scope="scope">
-            <el-button type="text" size="small" @click="catQRCode(scope.row)">生成二维码</el-button>
+            <el-button type="text" size="small" @click="catQRCode(scope.row)">二维码</el-button>
           </template>
         </el-table-column>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
                      layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle" @current-change="pageCurrentChange">
       </el-pagination>
-      <el-dialog :visible.sync="dialogVisible" width="40%">
+      <el-dialog :visible.sync="dialogVisible" width="450px">
         <img width="400px" height="400px" :src="dialogImageUrl" alt="">
       </el-dialog>
     </div>
