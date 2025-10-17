@@ -40,10 +40,18 @@
         <el-table-column prop="asset_net_value_amt" label="净值" header-align="center" align="center" :formatter="elMoneyFormatter"/>
         <el-table-column prop="init_import_desc" label="初始资产" header-align="center" align="center"></el-table-column>
         <el-table-column prop="active_desc" label="资产状态" header-align="center" align="center"></el-table-column>
+        <el-table-column :label="$t('handle')" fixed="right" header-align="center" align="center" width="150">
+          <template slot-scope="scope">
+            <el-button type="text" size="small" @click="catQRCode(scope.row)">二维码</el-button>
+          </template>
+        </el-table-column>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
               layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle" @current-change="pageCurrentChange">
       </el-pagination>
+      <el-dialog :visible.sync="dialogVisible" width="450px">
+        <img width="400px" height="400px" :src="dialogImageUrl" alt="">
+      </el-dialog>
     </div>
   </el-card>
 </template>
@@ -63,7 +71,9 @@
         dataForm: {
           regionId: localStorage.userRegionId, // 地区
           assetCode: '' // 资产编号
-        }
+        },
+        dialogImageUrl: '',
+        dialogVisible: false
       }
     },
     mounted() {
@@ -74,7 +84,16 @@
     methods: {
       pageCurrentChange (page) {
         this.pageCurrentChangeHandle(page, 10000)
-      }
+      },
+      catQRCode(row) {
+        var params = qs.stringify({
+          token: Cookies.get('token'),
+          page_type: "asset_code",
+          asset_code: row.asset_code
+        })
+        this.dialogImageUrl = `${window.SITE_CONFIG.apiURL}` + 'business/getQRCodeCommon?' + `${params}`;
+        this.dialogVisible = true;
+      },
     }
   }
 </script>
