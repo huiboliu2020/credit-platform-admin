@@ -24,7 +24,8 @@ export const pageRoutes = [
   { path: '/start', component: () => import('@/views/pages/start'), name: 'start', meta: { title: '自动登录' } },
   { path: '/login', component: () => import('@/views/pages/login'), name: 'login', meta: { title: '登录' } },
   { path: '/farmer-qr_code', component: () => import('@/views/modules/farmer/qr_code'), name: 'qr_code', meta: { title: '二维码' } },
-  { path: '/asset-qr_code', component: () => import('@/views/modules/asset/asset_qr_code'), name: 'asset_qr_code.vue', meta: { title: '二维码' } },
+  { path: '/asset-qr_code', component: () => import('@/views/modules/asset/asset_qr_code'), name: 'asset_qr_code', meta: { title: '二维码' } },
+  { path: '/homestead-qr_code', component: () => import('@/views/modules/homestead/homestead_qr_code'), name: 'homestead_qr_code', meta: { title: '二维码' } },
 ]
 
 // 模块路由(基于主入口布局页面)

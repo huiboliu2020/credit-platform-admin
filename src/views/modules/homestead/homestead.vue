@@ -59,11 +59,19 @@
             </div>
           </template>
         </el-table-column>>
+        <el-table-column :label="$t('handle')" fixed="right" header-align="center" align="center" width="150">
+          <template slot-scope="scope">
+            <el-button type="text" size="small" @click="catQRCode(scope.row)">二维码</el-button>
+          </template>
+        </el-table-column>
       </el-table>
       <el-pagination :current-page="page" :page-sizes="[10, 20, 50, 100]" :page-size="limit" :total="total"
                      layout="total, sizes, prev, pager, next, jumper" @size-change="pageSizeChangeHandle"
                      @current-change="pageCurrentChange">
       </el-pagination>
+      <el-dialog :visible.sync="dialogVisible" width="450px">
+        <img width="400px" height="400px" :src="dialogImageUrl" alt="">
+      </el-dialog>
     </div>
     <el-dialog :visible.sync="visible" title="导出" :close-on-click-modal="false" :close-on-press-escape="false" width="30%">
       <el-form :model="dataForm" ref="dataForm" @keyup.enter.native="dataFormSubmitHandle()" :label-width="$i18n.locale === 'en-US' ? '120px' : '120px'">
@@ -118,7 +126,9 @@ export default {
           value: '130503100206',
           label: '李马村'
         }]
-      }]
+      }],
+      dialogImageUrl: '',
+      dialogVisible: false
     }
   },
   mounted () {
@@ -141,7 +151,18 @@ export default {
       })
       window.location.href = `${window.SITE_CONFIG.apiURL}${this.mixinViewModuleOptions.exportURL}?${params}`
       this.visible = false
-    }
+    },
+    catQRCode(row) {
+      var params = qs.stringify({
+        token: Cookies.get('token'),
+        page_type: "homestead",
+        zjddm: row.zjddm,
+        page: 1,
+        limit: 1
+      })
+      this.dialogImageUrl = `${window.SITE_CONFIG.apiURL}` + 'business/getQRCodeCommon?' + `${params}`;
+      this.dialogVisible = true;
+    },
   }
 }
 </script>
