@@ -58,6 +58,8 @@
 
 <script>
   import mixinViewModule from '@/mixins/view-module'
+  import qs from "qs";
+  import Cookies from "js-cookie";
 
   export default {
     mixins: [mixinViewModule],
@@ -88,7 +90,7 @@
       catQRCode(row) {
         var params = qs.stringify({
           token: Cookies.get('token'),
-          page_type: "asset_code",
+          page_type: 'asset_code',
           asset_code: row.asset_code
         })
         this.dialogImageUrl = `${window.SITE_CONFIG.apiURL}` + 'business/getQRCodeCommon?' + `${params}`;
