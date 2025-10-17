@@ -68,6 +68,7 @@ export default {
       },
       dataList: [],
       dataForm: {
+        page_type: "asset_code",
         asset_code: this.$route.query.assetCode
       },
       token: this.$route.query.token
