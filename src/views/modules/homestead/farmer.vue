@@ -163,8 +163,8 @@ export default {
     catQRCode(row) {
       var params = qs.stringify({
         token: Cookies.get('token'),
-        page_type: 'homestead_house',
-        nmfwdm: row.nmfwdm
+        page_type: 'homestead_farmer',
+        nhdm: row.nhdm
       })
       this.dialogImageUrl = `${window.SITE_CONFIG.apiURL}` + 'business/getQRCodeCommon?' + `${params}`;
       this.dialogVisible = true;
