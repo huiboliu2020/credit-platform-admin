@@ -30,6 +30,7 @@ export const pageRoutes = [
   { path: '/homestead_farmer-qr_code', component: () => import('@/views/modules/homestead/farmer_qr_code'), name: 'farmer_qr_code', meta: { title: '二维码' } },
   { path: '/member-qr_code', component: () => import('@/views/modules/homestead/member_qr_code'), name: 'member_qr_code', meta: { title: '二维码' } },
   { path: '/owner-qr_code', component: () => import('@/views/modules/homestead/owner_qr_code'), name: 'owner_qr_code', meta: { title: '二维码' } },
+  { path: '/holder-qr_code', component: () => import('@/views/modules/homestead/holder_qr_code'), name: 'holder_qr_code', meta: { title: '二维码' } },
 ]
 
 // 模块路由(基于主入口布局页面)
