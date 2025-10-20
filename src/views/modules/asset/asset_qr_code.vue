@@ -47,7 +47,7 @@
           <span>净值</span><span>{{ item.asset_net_value_amt }}</span>
         </div>
         <div class="table-list-item">
-          <span>初始资产</span><span>{{ item.active_desc }}</span>
+          <span>初始资产</span><span>{{ item.init_import_desc }}</span>
         </div>
         <div class="table-list-item">
           <span>资产状态</span><span>{{ item.active_desc }}</span>
