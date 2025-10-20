@@ -103,16 +103,7 @@ export default {
       if (res.code !== 0) {
         return this.$message.error(res.msg)
       }
-      this.dataList = res.data.list.forEach(
-          e=>{
-            e.hx_desc = '三居室'
-            e.hxjg_desc = '平层'
-            e.fwyt_desc = '住宅'
-            e.fjzdmj = (e.jzmj * 1.5).toFixed(2)
-            e.sfjf_desc = '否'
-            e.sfcf_desc = '否'
-          }
-      )
+      this.dataList = res.data.list
       this.total = 0
     }).catch(() => {
     })
