@@ -19,6 +19,9 @@
           <span>所有权人名称</span><span>{{ item.suyqrmc }}</span>
         </div>
         <div class="table-list-item">
+          <span>所有权性质</span><span>{{ item.suyqrmc }}</span>
+        </div>
+        <div class="table-list-item">
           <span>代表人姓名</span><span>{{ item.dbrxm }}</span>
         </div>
         <div class="table-list-item">
