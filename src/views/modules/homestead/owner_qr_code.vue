@@ -39,13 +39,13 @@
         <div class="table-list-item">
           <span>是否成立农村集体经济组织</span><span>{{ item.sfclncjtjjzz_desc }}</span>
         </div>
-      </div>
-      <div class="table-list-item">
-        <span>数据来源</span><span>{{ item.sjly_desc }}</span>
-      </div>
-      <div class="table-list-item">
-        <span>校验结果</span><span style="color: green">{{ item.sjjyjg }}
+        <div class="table-list-item">
+          <span>数据来源</span><span>{{ item.sjly_desc }}</span>
+        </div>
+        <div class="table-list-item">
+          <span>校验结果</span><span style="color: green">{{ item.sjjyjg }}
          <i v-if="item.sjjyjg === '数据校验通过'" class="el-icon-success"></i></span>
+        </div>
       </div>
     </div>
   </div>
@@ -86,8 +86,7 @@ export default {
     }).catch(() => {
     })
   },
-  methods: {
-  }
+  methods: {}
 }
 </script>
 <style lang="scss" scoped>
