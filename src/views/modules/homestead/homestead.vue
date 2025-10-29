@@ -32,10 +32,10 @@
       </el-form>
       <el-table v-loading="dataListLoading" :data="dataList" border @selection-change="dataListSelectionChangeHandle"
                 :max-height="tableMaxHeight">
-        <el-table-column label="溯源编码" header-align="center" align="center" width="270px">
-          <template slot-scope="scope">
-            1001009{{scope.row.zjddm}}
-          </template>
+        <el-table-column prop="traceability_code" label="溯源编码" header-align="center" align="center" width="270px">
+<!--          <template slot-scope="scope">-->
+<!--            1001009{{scope.row.zjddm}}-->
+<!--          </template>-->
         </el-table-column>
         <el-table-column prop="zjddm" label="宅基地代码" header-align="center" align="center" width="220px"/>
         <el-table-column prop="zjdpzmj" label="宅基地批准面积（㎡）" header-align="center" align="center" width="170px"/>
@@ -156,9 +156,7 @@ export default {
       var params = qs.stringify({
         token: Cookies.get('token'),
         page_type: "homestead",
-        zjddm: row.zjddm,
-        page: 1,
-        limit: 1
+        id: row.id
       })
       this.dialogImageUrl = `${window.SITE_CONFIG.apiURL}` + 'business/getQRCodeCommon?' + `${params}`;
       this.dialogVisible = true;

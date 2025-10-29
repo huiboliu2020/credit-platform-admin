@@ -7,7 +7,7 @@
     <div class="table">
       <div v-for="(item, index) in dataList" :key="index" class="table-list">
         <div class="table-list-item">
-          <span>溯源编码</span><span>1001011{{item.nhdm}}</span>
+          <span>溯源编码</span><span>{{ item.traceability_code }}</span>
         </div>
         <div class="table-list-item">
           <span>要素代码</span><span>{{ item.ysdm }}</span>
@@ -63,7 +63,7 @@ export default {
       dataList: [],
       dataForm: {
         page_type: "homestead_farmer",
-        nhdm: this.$route.query.nhdm,
+        id: this.$route.query.id,
         page: 1,
         limit: 1
       },
